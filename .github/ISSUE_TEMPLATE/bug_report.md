@@ -1,38 +1,31 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: A skill, script or render that fails or looks wrong
 title: ''
 labels: ''
 assignees: ''
 
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+**Which skill or engine**
+<!-- cartoon-3d-short, captions, minecraft-shorts, minecraft-story or engines/minecraft -->
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+**OS and version**
+<!-- Windows / macOS / Linux + version, and CPU: x64 or arm64 -->
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+**Versions**
+- Node (`node -v`):
+- Python (`python --version`):
+- ffmpeg (`ffmpeg -version`, first line):
+- Claude Code (`claude --version`):
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+**GPU and `REMOTION_GL`**
+<!-- Your GPU, and the REMOTION_GL value you used (or "not set") -->
 
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
+**The command you ran and the full error output**
+```
+paste the command and the whole error here
+```
 
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
-
-**Additional context**
-Add any other context about the problem here.
+**What you expected**
+<!-- One or two sentences. If the problem is visual, add a screenshot or a still. -->
