@@ -71,6 +71,7 @@ For a whole short, the `minecraft-story` skill keeps each story in `projects/<sl
 | Build one or more sections (+ the gate) | `python scripts/mcshort/build.py <slug> [2,3] [--base key-2]` |
 | Key stills + contact sheet | `python scripts/mcshort/keys.py frames <slug> <base>`, `node scripts/mcshort/render_key.mjs <slug> <base>`, `python scripts/mcshort/keys.py sheet <slug> <base>` |
 | Storyboard board | `python scripts/mcshort/keys.py board <slug>` then `boardsheet` |
+| Motion preview per shot (old draft left, new right with `--vs`) | `node scripts/mcshort/clips.mjs <slug> <base> <sid,sid> [--vs <old draft.mp4>]` |
 | SFX from the `## Cues` table in `audio/SOUND_PLAN.md` | `python scripts/mcsound/cues.py <slug> --check`, then without `--check` |
 | Final 2K 60 fps in shot-aligned chunks | `node scripts/mcshort/render_final.mjs <slug> "<Upload Title>"` |
 | Field and act reference for keying agents | `python scripts/mcshort/catalog.py --out <file>` |
