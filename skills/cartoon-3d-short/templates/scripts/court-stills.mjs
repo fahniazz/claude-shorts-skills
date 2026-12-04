@@ -4,18 +4,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { bundle } from "./lib/bundle.mjs"; // self-cleaning wrapper of @remotion/bundler
 import { renderStill, selectComposition } from "@remotion/renderer";
+import { browserExecutable, chromiumOptions } from "./lib/chrome.mjs";
 const [out = "out/court/round1", scale = "0.5", frames = "9,62,82,105", props = "{}"] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
-// Chrome to render with: CHROME_PATH if set, else the usual Windows/macOS/Linux install, else null (Remotion uses its own browser)
-const CHROME_CANDIDATES = [
-  "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "/usr/bin/google-chrome",
-  "/usr/bin/google-chrome-stable",
-  "/usr/bin/chromium",
-];
-const browserExecutable = process.env.CHROME_PATH || CHROME_CANDIDATES.find((p) => fs.existsSync(p)) || null;
-const chromiumOptions = { gl: process.env.REMOTION_GL || "angle" };
 const inputProps = JSON.parse(props);
 const serveUrl = await bundle({ entryPoint: path.resolve("src/sandboxes/court/index.tsx"), publicDir: path.resolve("public") });
 const composition = await selectComposition({ serveUrl, id: "Court", browserExecutable, chromiumOptions, inputProps, timeoutInMilliseconds: 180000 });

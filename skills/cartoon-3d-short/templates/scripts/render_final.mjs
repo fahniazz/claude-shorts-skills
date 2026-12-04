@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import { browserExecutable, chromiumOptions } from "./lib/chrome.mjs";
 const TMP = process.env.REMOTION_TMP || (await import("node:os")).tmpdir();
 fs.mkdirSync(TMP, { recursive: true }); process.env.TEMP = process.env.TMP = TMP;
 const { bundle } = await import("@remotion/bundler");
@@ -27,16 +28,6 @@ const gate = fs.readFileSync(path.join(gateDir, "fx_gate.md"), "utf8");
 if (!gate.includes("ALL GREEN")) { console.error("FX gate is not green: run scripts/fx_gate.mjs first"); process.exit(1); }
 if (!fs.existsSync(path.join(gateDir, `f${check}_on.png`))) { console.error(`no gate stills for frame ${check}: run fx_gate.mjs --frames ${check},...`); process.exit(1); }
 
-// Chrome to render with: CHROME_PATH if set, else the usual Windows/macOS/Linux install, else null (Remotion uses its own browser)
-const CHROME_CANDIDATES = [
-  "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "/usr/bin/google-chrome",
-  "/usr/bin/google-chrome-stable",
-  "/usr/bin/chromium",
-];
-const browserExecutable = process.env.CHROME_PATH || CHROME_CANDIDATES.find((p) => fs.existsSync(p)) || null;
-const chromiumOptions = { gl: process.env.REMOTION_GL || "angle" };
 const PYTHON = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
 const serveUrl = await bundle({ entryPoint: path.resolve(process.env.BRIDGE_ENTRY || "src/index.ts"), publicDir: path.resolve("public") });
 const composition = await selectComposition({ serveUrl, id: comp, browserExecutable, chromiumOptions });
