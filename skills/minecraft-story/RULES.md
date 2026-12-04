@@ -14,7 +14,7 @@ Batas ini tidak dilanggar demi selera. Semua hal lain (gerak, ukuran shot, panja
 7. Keyer tidak menyentuh `src/`. Builder hanya MENAMBAH ke file renderer bersama (short lama harus render sama).
 8. Jangan membangun renderer pengganti seadanya kalau engine tidak ada (lihat R0 di SKILL.md): berhenti dan lapor.
 9. Tekstur Mojang tidak di-commit dan tidak dibagikan.
-10. Final 2K di-render per chunk (`render_final.mjs`), tidak pernah satu kali jalan.
+10. Final di-render per chunk (`render_final.mjs`), tidak pernah satu kali jalan.
 
 **Keputusan user**
 11. Gambar jatuh tepat pada katanya (`@word` = frame kata di `words.json`).
@@ -24,7 +24,7 @@ Batas ini tidak dilanggar demi selera. Semua hal lain (gerak, ukuran shot, panja
 15. Botak, kecuali cerita butuh rambut.
 16. Suara: VO mengalir tanpa jeda panjang; SFX dari sound Minecraft atau rekaman CC0, bukan sintetis; mix -14 LUFS,
     true peak ≤ -1 dBTP, musik di-duck di bawah VO; stems `vo / sfx / music / mix_no_music / mix`.
-17. Kirim: keys 30 fps, final 60 fps; nama file final = judul upload (aman untuk Windows); caption green-screen
+17. Kirim: keys 30 fps, final 60 fps dalam resolusi pilihan user di S0 (1080p atau 2K); nama file final = judul upload (aman untuk Windows); caption green-screen
     (skill `captions`, `--fps 60`) selalu ikut. ElevenLabs atau layanan berbayar lain: minta OK dulu.
 
 **Kebiasaan kerja (hemat, berlaku untuk sutradara dan semua agent)**

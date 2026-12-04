@@ -18,7 +18,9 @@ The storyboard was approved by the user. For each shot its card fixes the **shot
 (Tujuan / Subjek / Frame / Kamera). You add what the board does not have: acts, timing on the words, FX, walks,
 anticipation + overshoot, smooth eases. You MAY move the camera a little (distance, a few degrees, the start frame of
 a move) to pass the gate or make the motion feel right. You may NOT change the size, the angle, the subject or the
-purpose. A card you cannot reach: report it (sid + why + what you would propose); never replace it silently.
+purpose. Camera numbers (CINEMATOGRAPHY "Angka kamera"): punch >= 0.25 on its word, a fast push >= 0.2 within 20 f,
+never > 1.5 s with nothing moving on screen (gate WARN `STATIC`) unless the card holds still: then tag `hold`.
+`raw.cam` hand keys replace `cam.move`/`moves` entirely (autokey prints a NOTE): edit one or the other, not both. A card you cannot reach: report it (sid + why + what you would propose); never replace it silently.
 
 ## Read (and nothing else)
 1. `projects/<slug>/anim/KEYING_BRIEF.md`: story, cast, story-specific rules. It wins over this file on story matters.

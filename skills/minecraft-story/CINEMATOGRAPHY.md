@@ -13,6 +13,11 @@ Dibaca sutradara sebelum S3 dan S5. Batas yang tidak boleh dilanggar ada di `RUL
 - **Kamera bebas**: tinggi dan sudut dipilih per beat (top-down untuk peta dan rencana, rendah untuk kuasa atau
   ancaman, tinggi untuk kecil dan sendirian). Tidak ada default setinggi mata.
 
+## Angka kamera (ganti ease saja tidak terlihat di HP; mc-rarest-mob draft4)
+- **punch ≥ 0.25** di kata; **push ≥ 0.2 dalam ≤ 20 f** (`expoOut`/`cubicOut`) lalu `drift`; figur berjalan tetap →
+  truck/track `linear`. **Tidak ada > 1.5 s tanpa gerak terlihat** (gate WARN `STATIC`); kartu yang sengaja diam →
+  tag `hold` / `hold@a-b`. Bukti = `clips.mjs ... --vs <draft lama>`: tak terlihat di situ = belum berubah.
+
 ## Ukuran dan urutan
 - **Kontras ukuran antar shot.** Dua shot bersebelahan dengan ukuran, sudut, dan tinggi sama terasa seperti jump cut
   yang salah. Ganti minimal dua dari ketiganya.
@@ -34,11 +39,9 @@ Dibaca sutradara sebelum S3 dan S5. Batas yang tidak boleh dilanggar ada di `RUL
 - **Penutup menyambung ke hook** kalau cerita loop: kamera akhir = kamera awal, grade bertemu di frame 0.
 
 ## Komposisi 9:16
-- **Kedalaman ditumpuk vertikal**: depan di bawah, tengah di tengah, belakang di atas. Frame sempit (lebar = tinggi ×
-  0,5625), jadi kedalaman datang dari lapisan atas-bawah, bukan kiri-kanan.
-- **Tiga lapisan**: foreground (atap, pagar, daun) membuat wide shot tidak terasa seperti peta kosong.
-- **Subjek terbaca di layar HP**: wajah, prop, atau makhluk yang wajib terbaca butuh ukuran (`compose min`);
-  kerumunan butuh jumlah (`count`). Frame yang dibuka ke tembok atau langit kosong tidak membawa cerita.
+- **Kedalaman ditumpuk vertikal** (frame sempit): depan di bawah, tengah di tengah, belakang di atas. Foreground
+  (atap, pagar, daun) membuat wide shot tidak terasa seperti peta kosong.
+- **Subjek terbaca di layar HP**: butuh ukuran (`compose min`) atau jumlah (`count`); tembok/langit kosong tidak bercerita.
 - **Zona aman Shorts** (HARD LIMITS 4): kanan dan bawah tertutup UI, caption di ±71 % tinggi.
 
 ## Gerak autokey: kapan cocok
@@ -52,7 +55,6 @@ Dibaca sutradara sebelum S3 dan S5. Batas yang tidak boleh dilanggar ada di `RUL
 | truck / track | ikut berjalan, paralaks lewat foreground |
 | reveal | subjek mengecil ke dunianya: skala, akibat, akhir sekuens |
 | zoom / crash / punch | zoom = perhatian; crash = kejut; punch = beat, lelucon, pukulan (mulai di kata) |
-| dolly_zoom | ngeri, sadar tiba-tiba (sekali per video cukup) |
-| handheld | tegang, sudut pandang tokoh |
+| dolly_zoom / handheld | ngeri, sadar tiba-tiba (sekali per video) / tegang, sudut pandang tokoh |
 
 Prinsip mana pun boleh dilanggar kalau beat-nya menuntut.

@@ -15,6 +15,16 @@
 
 **Tes:** `node ~/.claude/skills/minecraft-story/tests/run_tests.mjs` → `0 gagal`.
 
+# Engine (R0, sekali per repo)
+
+Harus ada: `src/minecraft/` (`McShort.tsx`, `VoxelWorld.tsx`, `McPost.tsx`, `Actors.tsx`, `mobs/`, composition
+`McShort` di `src/Root.tsx`), `scripts/mccheck/` (mcq, gate, sets), `scripts/mcshort/`, tekstur di
+`public/mc-preview/` (dari Minecraft Java milik user), `remotion.config.ts` dengan `setChromiumOpenGlRenderer("angle")`.
+Tidak ada → engine dari repo publik claude-shorts-skills, folder `engines/minecraft/`: salin, `npm install` (versi
+paket jangan di-upgrade), tekstur `python -I tools/mc_extract.py --jar <versions/<ver>/<ver>.jar>`, tes
+`python demo/build_demo.py` + render `McDemo`. User tidak punya `.jar` atau tes gagal → **BERHENTI** dan jelaskan
+(HARD LIMITS 8).
+
 # Prompt pembuka
 
 ```
