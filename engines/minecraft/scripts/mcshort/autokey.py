@@ -416,7 +416,11 @@ def auto(sid, prefix=None):
             held[p["heldBy"]] = [{"f": 0, "item": p["id"]}]
     if held:
         d["held"] = held
-    d.update(s.get("raw") or {})
+    raw = s.get("raw") or {}
+    if "cam" in raw:                      # hand keys win: say so, or cam.move reads as live (mc-rarest-mob 17, 2026-12-04)
+        print(f"NOTE {sid}: camera = raw.cam ({len(raw['cam'])} keys); cam.from / move / moves are ignored")
+        d["camFrom"] = "raw"
+    d.update(raw)
     if s.get("compose"):
         d["compose"] = _compose(sid, s["compose"])
     d["autokey"] = note

@@ -109,6 +109,8 @@ def cmd_shot(base, sid):
     print("  fields: " + ", ".join(f"{k}[{len(v)}]" if isinstance(v, (list, dict)) else f"{k}={v}" for k, v in d.items()))
     if d.get("tags"):
         print("  tags: " + " ".join(d["tags"]))
+    if d.get("camFrom") == "raw":
+        print("  cam = raw.cam hand keys (autokey cam.move / moves ignored; edit raw.cam to change the camera)")
     for k in d.get("cam") or []:
         print(f"  cam f{k['f']:g} pos {r2(k['pos'])} look {r2(k['look'])} fov {k['fov']:.0f} {k.get('ease', 'inOut')}{' CUT' if k.get('cut') else ''}")
     for sect in ("mobs", "cast", "flows"):
