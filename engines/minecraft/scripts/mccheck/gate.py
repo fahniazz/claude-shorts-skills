@@ -29,13 +29,15 @@ Rules (FAIL = exit 1; usage, tag names and limits: projects/itw-01/anim/check/RE
     OPEN      frame 0 shows no figure and no `see` point: FAIL with compose (unless "open": false), else WARN
               (the message gives the sky / near-wall share of a 5x9 ray grid: "opens on a wall + blank sky")
   EASE        an `ease` the renderer does not know (it would crash)                                FAIL
+  STATIC      >= 45 f where the picture does not move: camera under 0.003 of the frame a frame, no keyed
+              figure moving on screen, no act, no shake (FX not counted; tag "hold" / "hold@a-b")   WARN
   COMPOSE_MISSING  one line when some shots have compose and others do not                       WARN
 
 Figure height = mob height x 0.5 for a baby x key scale x shots.<id>.sizes[id] (as the renderer draws it); the head box
 scales with it; a baby in a `carry` act sits on the carrier's hands (acts.ts CARRY). (2026-12-01; before, babies and
 sized kids were measured at 1.8 m.)
 
-Tags: direction.json shots.<id>.tags = ["block_ecu", "wide", "airborne:ruby", "backstep:hobb@40-63", "exit:petra",
+Tags: direction.json shots.<id>.tags = ["block_ecu", "wide", "hold", "airborne:ruby", "backstep:hobb@40-63", "exit:petra",
 "ignore:mason2", "lead:keeper", "occluded:v2@38-47"] (a figure tag without ":id" means every figure; "@a-b" limits it to shot frames a..b).
 """
 import argparse
@@ -101,7 +103,7 @@ class Tags:
         for t in raw or []:
             name, _, rest = t.partition(":")
             who, _, rng = rest.partition("@")
-            if not rest and name in ("block_ecu", "wide"):
+            if not rest and name in ("block_ecu", "wide", "hold"):
                 self.shot.add(name)
                 continue
             if not who and "@" in t:
@@ -443,6 +445,67 @@ def bad_eases(d, path="", out=None):
     return out
 
 
+STATIC_WIN = 45       # frames (1.5 s at 30 fps) with nothing moving on screen = STATIC WARN
+STATIC_MIN = 0.003    # screen units a frame (~3 px at 1080 wide): below it the eye reads a still picture
+
+
+def static_runs(d, figs, n, seed, setcam, tags):
+    """STATIC (2026-12-04, mc-rarest-mob: draft4 'tidak ada perbedaan' - drift / hold shots and 0.12 punches read as a
+    still picture): frames where the camera moves the picture less than STATIC_MIN a frame (a fixed world point at the
+    look target, and the fov), no keyed figure moves on screen, no act and no shake runs. Runs >= STATIC_WIN -> [(a, b)].
+    FX (dice, waves, bolts) are not counted: tag the shot "hold" (or "hold@a-b") when the card holds on purpose."""
+    busy = [False] * n
+    for keys in (d.get("acts") or {}).values():
+        for k in keys:
+            if isinstance(k.get("f"), (int, float)) and k.get("len"):
+                for f in range(max(0, int(k["f"])), min(n, int(k["f"] + k["len"]))):
+                    busy[f] = True
+    for k in d.get("shake") or []:
+        if isinstance(k.get("f"), (int, float)):
+            for f in range(max(0, int(k["f"])), min(n, int(k["f"] + k.get("len", 8)))):
+                busy[f] = True
+    prev = None
+    for f in range(n):
+        c = cam_at(d, f, seed) if d.get("cam") else (moving_cam(setcam, f, n, seed) if setcam else None)
+        if not c:
+            return []
+        V = View(*c)
+        pts = {}
+        for fid, fg in figs.items():
+            if fg["keys"] and not tags.has("ignore", fid, f):
+                s = fig_state(fg, f, d, fid)
+                if s:
+                    pts[fid] = [s["at"][0], s["at"][1] + s["h"] * 0.9, s["at"][2]]
+        if prev is not None:
+            Vp, pts_p = prev
+            move = 0.0
+            # camera: 5 world points the last frame showed at fixed screen spots (at the look depth), where are they now
+            dist = math.dist(Vp.pos, c[1]) or 1.0
+            for sx, sy in ((0.5, 0.5), (0.2, 0.2), (0.8, 0.2), (0.2, 0.8), (0.8, 0.8)):
+                r = Vp.ray(sx, sy)
+                t = dist / max(1e-6, sum(r[i] * Vp.fw[i] for i in range(3)))
+                a = V.project([Vp.pos[i] + r[i] * t for i in range(3)])
+                if a:
+                    move = max(move, math.hypot(a[0] - sx, a[1] - sy))
+            for fid, p in pts.items():                                    # figures moving on screen
+                a, b = V.project(p), Vp.project(pts_p.get(fid, p))
+                if a and b:
+                    move = max(move, math.hypot(a[0] - b[0], a[1] - b[1]))
+            if move >= STATIC_MIN:
+                busy[f] = True
+        prev = (V, pts)
+    runs, a = [], None
+    for f in range(n + 1):
+        still = f < n and not busy[f] and not tags.has("hold") and not tags.has("hold", "*", f)
+        if still and a is None:
+            a = f
+        elif not still and a is not None:
+            if f - a >= STATIC_WIN:
+                runs.append((a, f - 1))
+            a = None
+    return runs
+
+
 def check_shot(sid, shot, d, nxt, root, step):
     env = shot["environmentId"]
     wp = root / env / "world.json"
@@ -487,6 +550,11 @@ def check_shot(sid, shot, d, nxt, root, step):
             diff = ang_diff(s["facing"], mv)
             if diff > 60:
                 iss.add("FAIL", "FACING", fid, f, f"facing {s['facing']:.0f} but moving toward yaw {mv:.0f} ({diff:.0f} deg off, {sp:.2f} m/f)", diff)
+
+    if not d.get("placeholder"):
+        for a, b in static_runs(d, figs, n, seed, setcam, tags):
+            iss.add("WARN", "STATIC", "camera", a, f"nothing moves on screen f{a}-{b} ({(b - a + 1) / 30:.1f} s): camera under "
+                    f"{STATIC_MIN} of the frame a frame, no figure walks, no act (FX not counted; tag \"hold\" if the card holds)", (b - a) / n)
 
     comp = d.get("compose") or {}
     comp_see = comp.get("see") or []
