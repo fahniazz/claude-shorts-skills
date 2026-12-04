@@ -11,7 +11,8 @@ grepping the renderer, dumping JSON or rendering a still to find out where somet
   python scripts/mccheck/mcq.py keys   [name]                     direction.json fields (from src/minecraft types): names,
                                                                   or one field's doc + type (+ the fields of its key type)
   python scripts/mccheck/mcq.py acts   [kind]                     act kinds, or the Act fields that mention one kind
-  python scripts/mccheck/mcq.py gate   <base> [26,27 | 26-30] [-v]  the staging gate (gate.py); an unknown sid = FAIL
+  python scripts/mccheck/mcq.py gate   <base> [26,27 | 26-30] [-v] [--save-baseline]  the staging gate (gate.py); an unknown sid = FAIL;
+                                                   --save-baseline after GATE DRAFT, then only new WARNs count
 
 <base>: the short folder with plan.json + direction.json (mc-raid/short-a, public/mc-preview/mc-raid/short ...).
 <set>:  a staged set id (mr-a20) or its folder. Frames are shot-local (0 = the shot's first frame).
@@ -337,7 +338,7 @@ def main():
             cmd_acts(*rest)
         elif c == "gate":
             only = gate.sid_list(rest[1:]) or None
-            nf, _, _ = gate.run(rest[0], only, 3, "-v" in rest)
+            nf, _, _ = gate.run(rest[0], only, 3, "-v" in rest, save_baseline="--save-baseline" in rest)
             sys.exit(1 if nf else 0)
         else:
             raise SystemExit(f"unknown command {c}\n{__doc__}")

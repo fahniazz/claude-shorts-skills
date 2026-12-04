@@ -731,8 +731,25 @@ def sid_list(args):
 
 
 
-def run(base, only=None, step=3, verbose=False, out=print):
+def baseline_path(base):
+    """projects/<slug>/anim/warn_baseline.json for a base public/mc-preview/<slug>/<base>"""
+    return ROOT / "projects" / base.parent.name / "anim" / "warn_baseline.json"
+
+
+def ok_tagged(d, rule, who):
+    """shot tag "ok:<RULE>" or "ok:<RULE>:<id>": a WARN the director accepted on purpose (never a FAIL)"""
+    tags = d.get("tags") or []
+    return f"ok:{rule}" in tags or f"ok:{rule}:{who}" in tags
+
+
+def run(base, only=None, step=3, verbose=False, out=print, save_baseline=False):
+    """WARN baseline (2026-12-04, mc-rarest-mob: 86 WARN nobody read): `--save-baseline` writes every WARN (shot, rule,
+    figure) to projects/<slug>/anim/warn_baseline.json; later runs count only WARNs not in it (known ones: -v)."""
     base = resolve_base(base)
+    bpath = baseline_path(base)
+    known = set() if save_baseline or not bpath.exists() else {
+        (sid, r, w) for sid, rows in json.loads(bpath.read_text(encoding="utf-8")).items() for r, w in rows}
+    seen, n_known, n_ok = defaultdict(set), 0, 0
     plan = json.loads((base / "plan.json").read_text(encoding="utf-8"))
     dpath = base / "direction.json"
     direction = json.loads(dpath.read_text(encoding="utf-8"))["shots"] if dpath.exists() else {}
@@ -757,6 +774,20 @@ def run(base, only=None, step=3, verbose=False, out=print):
     for sid, s, iss, nf in results:
         groups = iss.grouped(gap=step)
         groups = [(("WARN" if sev == "FAIL" and rule == "FACING" and run[-1][3] - run[0][3] < 6 else sev), rule, who, run) for sev, rule, who, run in groups]
+        keep = []
+        for g in groups:
+            if g[0] == "WARN":
+                seen[sid].add((g[1], g[2]))
+                if ok_tagged(s["_dir"], g[1], g[2]):
+                    n_ok += 1
+                    continue
+                if (sid, g[1], g[2]) in known:
+                    n_known += 1
+                    if verbose:
+                        details.append(("WARN", f"known {sid} {g[1]} {g[2]}"))
+                    continue
+            keep.append(g)
+        groups = keep
         nfail = sum(1 for g in groups if g[0] == "FAIL")
         nwarn = sum(1 for g in groups if g[0] == "WARN")
         total_fail += nfail
@@ -786,6 +817,14 @@ def run(base, only=None, step=3, verbose=False, out=print):
     if only and not results:
         total_fail += 1
         out("FAIL NO_SHOT: the shot list matched no shot - nothing was checked")
+    if save_baseline:
+        bpath.parent.mkdir(parents=True, exist_ok=True)
+        old = json.loads(bpath.read_text(encoding="utf-8")) if bpath.exists() and only else {}
+        old.update({sid: sorted(map(list, rows)) for sid, rows in seen.items()})
+        bpath.write_text(json.dumps(old, indent=1), encoding="utf-8")
+        out(f"WARN baseline saved: {bpath} ({sum(len(v) for v in seen.values())} WARN in {len(seen)} shots)")
+    elif known or n_ok:
+        out(f"({n_known} known WARN in {bpath.name}, {n_ok} tagged ok:<RULE>; -v lists them)")
     if any(QUIET.values()):
         out(f"(not WARNed: {QUIET['edge']} samples of figures mostly off frame or far specks, {QUIET['blocked']} of far / occluded extras behind blocks)")
     out(f"\nTOTAL: {total_fail} FAIL, {total_warn} WARN over {len(results)} shots -> {'FAIL' if total_fail else 'PASS'}")
@@ -798,9 +837,11 @@ def main():
     ap.add_argument("--shots", default="", help="comma list of shot ids (default all)")
     ap.add_argument("--step", type=int, default=3, help="sample every N frames (plus key frames, first and last)")
     ap.add_argument("-v", "--verbose", action="store_true", help="print WARN details too")
+    ap.add_argument("--save-baseline", action="store_true",
+                    help="write every WARN to projects/<slug>/anim/warn_baseline.json (after GATE DRAFT); later runs show only new WARNs")
     a = ap.parse_args()
     only = set(sid_list([a.shots])) or None
-    nf, _, _ = run(a.base, only, a.step, a.verbose)
+    nf, _, _ = run(a.base, only, a.step, a.verbose, save_baseline=a.save_baseline)
     sys.exit(1 if nf else 0)
 
 
