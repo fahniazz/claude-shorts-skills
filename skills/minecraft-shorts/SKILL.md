@@ -62,6 +62,9 @@ a running gag).
 ## Shared rules (every formula)
 - **Voice:** every script (EN + ID) passes `~/.claude/skills/minecraft-story/VOICE.md`: delivery may be borrowed from
   reference channels, topic/premise/payoff/punchlines stay ours; max one of each AI trick; ID written fresh, not translated.
+- **No slop:** every line gives the viewer something new: a mechanic, a number or a result. Cut what every player
+  already knows ("creepers explode"), a line that repeats an earlier one, size words without the number ("super
+  strong", "tons of"), and hype with no fact behind it. VOICE.md asides stay short and never replace a fact.
 - **Test in-game before the script is final.** Note edition + version. Never script a result you haven't seen.
 - **Novelty:** a topic already done is allowed only with our own angle, twist and payoff; the same premise with the
   same twist/payoff is dropped.

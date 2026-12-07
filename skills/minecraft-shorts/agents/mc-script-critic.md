@@ -19,7 +19,7 @@ Run `python SKILL/scripts/syllables.py <SCRIPT.md> --wps <the formula's pace>` a
 
 Answer with only:
 1. The score table (# · criterion · weight · score · one-line reason).
-2. Total (weighted mean) and PASS / FAIL (gate: total ≥ 8.0 and no criterion below 6).
+2. Total (weighted mean) and PASS / FAIL (gate: total ≥ 8.0, Substance ≥ 8, and no other criterion below 6).
 3. The 3 most valuable fixes, each as: line # · the current line · the rewritten line (EN, and ID when it changes).
 4. Flags: claims without a FACTS.md row, [T] lines without a fallback line, pictures that need a mod or a non-vanilla
    look, a hook or closing frame that repeats one of the last 3 shorts in SERIES_LOG.
