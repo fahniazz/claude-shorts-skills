@@ -1,4 +1,3 @@
-
 # Minecraft "What happens if...?" (rule-collision test)
 
 Reference: `melZerry`, "What happens to a loyalty trident after you LEAVE the game???" (31 s, 16.9M views,
@@ -40,7 +39,7 @@ Disruption bank to cross with the mechanics above: leave/disconnect, die mid-act
 sleep/skip night, two at once, stacked x200, giant/tiny (Pehkui), build limit/void, inside another block,
 cross-portal, block it off with walls, the owner is the target.
 
-## Script: 6 beats, ~30 s, ~120-130 words (≈4 words/s, fast and continuous, no pauses)
+## Script: 6 beats, ~30 s, 115-130 words (≈4 words/s, see the Pace table in SKILL.md; no pauses)
 Write beats 1-4 BEFORE recording. Write 5-6 only AFTER the test, from what really happened. Never script a
 result you haven't seen. The comments will catch a fake, and versions differ (state Java/Bedrock + version
 in the description).
@@ -99,16 +98,17 @@ Indonesian runs ~10-15 % more syllables: keep it ≤ 115 words and check the 30 
   use). User rules apply: recorded SFX only, list them first; music +2 dB.
 
 ## Handoff to the user's pipeline
-- Voice: the user's own voice, or ElevenLabs via `scripts/eleven_voice.py`, only with the user's OK (never spend
-  credits unasked).
-- Captions: always deliver the green-screen captions clip with the final, using the `captions` skill.
+- Voice: the user's own voice by default. ElevenLabs (`eleven_voice.py` in cartoon-3d-short `templates/scripts/`) only
+  with the user's OK (never spend credits unasked).
+- Captions: the green-screen captions clip (`captions` skill) only when the user asks, or in in-game mode.
 - Model use: draft ideas/scripts on Sonnet; idea gate + twist judgement on Opus if two ideas tie.
 
 ## Checklist before you call a script done
 - [ ] Hook names the mechanic AND the disruption in the first ~4 s, ending in "?"
 - [ ] Normal-rule line present (beat 2)
 - [ ] Exactly two questions in beat 3
-- [ ] Results written from a real test, edition + version noted
+- [ ] Every claim has a FACTS.md row (Gemini answer + version); results written from a real test
 - [ ] Last words = the twist; nothing after it
 - [ ] 115-130 words, read aloud ≤ 31 s
 - [ ] Title = hook question + 1 CAPS keyword + ???
+- [ ] `scripts/syllables.py` passes; `mc-script-critic` passed

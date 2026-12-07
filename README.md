@@ -50,7 +50,7 @@ Every frame is rendered on a home PC with three.js inside Remotion; no AI video 
 |---|---|
 | [`cartoon-3d-short`](skills/cartoon-3d-short) | 55-70 s vertical cartoon story shorts: 2D characters in a 3D world. Script formulas, voice-over, shot plan, camera, acting presets, sound mix, QA review agents and the final render. Looks: painted, PBR, paper diorama, Minecraft voxel. |
 | [`captions`](skills/captions) | Word-synced captions as a separate green-screen (and optional ProRes 4444 alpha) clip for After Effects, timed to the narration and kept clear of the Shorts UI. |
-| [`minecraft-shorts`](skills/minecraft-shorts) | Minecraft short scripts in English and Indonesian with two formulas ("What happens if...?" and the "how you built X" evolution ladder), an in-game test list and a Replay Mod shot list. |
+| [`minecraft-shorts`](skills/minecraft-shorts) | Minecraft short scripts in English and Indonesian with three formulas ("What happens if...?", the "how you built X" evolution ladder and the "how to stop X" defense cascade): idea scout and script critic agents, a fact check with Google Gemini, an in-game test list, a Replay Mod shot list and a 7-day performance loop. Optional in-game mode (Claude records the footage with a bot and Flashback) needs a separate toolkit that is not in this repo. |
 | [`minecraft-story`](skills/minecraft-story) | 2:15 "In this world / In this town" Minecraft story videos, built code-first: formula analysis, script and originality check, then one of two render paths. Default path (R): the whole video renders in Remotion with the [Minecraft engine](engines/minecraft), so no game runs: VO lock, a one-world shotlist, parallel build agents, per-section keying with a numeric staging gate, review, sound, 2K 60 fps. Optional path (P1): takes in the game over RCON + Scarpet, recorded with ReplayMod, with per-agent file ownership enforced by a `PreToolUse` hook. Docs are in Indonesian. |
 
 ## Minecraft engine
@@ -69,6 +69,7 @@ Step-by-step guide for beginners (Windows): [README.id.md](README.id.md) (Indone
    cp -r skills/* ~/.claude/skills/
    ```
    For `minecraft-story`, also install its sub-agents with `node ~/.claude/skills/minecraft-story/scripts/install.mjs` and start a new Claude Code session.
+   For `minecraft-shorts`, copy its agents: `cp skills/minecraft-shorts/agents/*.md ~/.claude/agents/`.
 3. Install the tools the video skills use: Node 20+, [Remotion](https://www.remotion.dev/) with `@remotion/three`, Python 3 and ffmpeg.
 4. In Claude Code, ask for example: *"Use the cartoon short skill and make a short about the first elevator brake."*
 
@@ -124,6 +125,8 @@ Nobody has rendered a full short on Linux yet, so treat this as a starting point
 | `REMOTION_GL` | Optional Chromium OpenGL renderer (`angle` by default; e.g. `swangle` if there is no usable GPU). |
 | `PYTHON` | Optional Python executable called by Node QA/render scripts (defaults to `python` on Windows, `python3` on macOS/Linux). |
 | `ELEVENLABS_API_KEY` | Optional AI voice (`templates/scripts/eleven_voice.py`). Put it in your project's `.env`; never commit it. |
+| `GOLD_REGISTRY` | Optional registry file for `minecraft-shorts/scripts/gold_check.py` (defaults to `./gold/published.json`). |
+| `MCBOT_DIR` | In the `minecraft-shorts` in-game mode docs, the folder of your own bot + server + Flashback toolkit (not in this repo). |
 | `HF_CACHE_DIR` | Optional cache folder for the faster-whisper model used for word timings. |
 | `<ASSETS_DIR>` | In the docs, the folder where you keep your own asset kits (for example [Kenney](https://kenney.nl/) CC0 models). |
 

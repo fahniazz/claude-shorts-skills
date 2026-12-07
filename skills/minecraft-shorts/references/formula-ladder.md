@@ -2,7 +2,7 @@
 
 **The formula itself lives in one file:** `~/.claude/skills/cartoon-3d-short/references/formula-evolution-ladder.md`
 (the measurements, beat table, rules, picture rules). Read it first. This file holds ONLY what changes for Minecraft.
-(Merged 2026-11-29; the old full copy is in `~/.claude/skill-backups/phase2-2026-11-29/formula-ladder.md`.)
+The "How to stop X" variant has its own file: `formula-stop-x.md`.
 
 Gap check 2026-11-12: no Minecraft short found using this ladder. The closest is long-form "Upgrading House From
 Dirt to Diamond" (36.9M), which shows that the upgrade ladder already pulls Minecraft viewers.
@@ -14,12 +14,13 @@ lived the struggle (mobs at night, zombies at the door, empty farms). Even a wea
 
 ## Minecraft changes to the core formula
 - **The thing = a known Minecraft build**; the last line names it ("Congratulations, you have built a [build].").
-- **Length:** start with the 30-40 s version (95-120 words, 4-5 rungs, ~3.2 words/s): the what-if hit proved ~30 s
-  works in this niche. 55-65 s (160-200 words, 6-7 rungs) is allowed.
+- **Length:** start with the 30-40 s version (Pace table in SKILL.md): the what-if hit proved ~30 s works in this
+  niche. The 55-65 s version is allowed.
 - **Every rung is a real game rule, tested in-game** before the script is final (edition + version noted; Java and
   Bedrock differ). The comments will correct a wrong rung, and that kills trust.
 - **Jokes = real Minecraft facts** instead of real history (the creeper started as a pig model with its size numbers
-  mixed up; cats scare creepers; phantoms come after 3 nights without sleep). Write the Minecraft Wiki page next to each.
+  mixed up; cats scare creepers; phantoms come after 3 nights without sleep). Check each with Gemini and write the
+  answer + the Minecraft Wiki page in FACTS.md.
   The cosy tag's third item is such a fact.
 - **Failures are mob or game-rule events** (a mob walks in, a door is broken, a farm stays empty, a creeper blows a hole);
   **fixes are a block + a place** ("an iron door with a button", "slabs on the roof").
@@ -27,11 +28,13 @@ lived the struggle (mobs at night, zombies at the door, empty farms). Even a wea
 - **The antagonist is one recognisable mob with a name tag** shown above its head (a zombie called "Gerald").
 - The twist rung answers "why is the build shaped like that?" with the real game rule.
 
-## Picture (Remotion McShort, not Replay Mod: user rule [[remotion-over-blender]])
-- ONE world that grows: the build's stages are stage variants of one set (path R, `minecraft-story` SKILL.md R2-R3).
-- Failure shot: the mob acts (acts on `@word`); build shot: blocks appear in a wave timed to the noun (`mcshort.waves`).
-- Cutaways for anything underground (per-shot `atmo`, see ENGINE_API Gotchas). Final shot: big pull-back to the
-  finished build working, every past rung visible.
+## Picture (both modes)
+- ONE world that grows: the build's stages are stages of one set, recorded (script-only) or taken by the bot
+  (in-game) in order. Never a new location per rung.
+- Failure shot: the mob acts on its word; build shot: blocks appear timed to the noun (fast-forward build in
+  script-only, `fx.buildSeq` in in-game mode).
+- Cutaways for anything underground (a glass side wall or spectator through the ground). Final shot: big pull-back to
+  the finished build working, every past rung visible.
 
 ## Title + metadata
 - "How you invented the [build] in Minecraft" / "How a [primitive] becomes a [build]".
@@ -46,4 +49,15 @@ lived the struggle (mobs at night, zombies at the door, empty farms). Even a wea
 | Walking in the Nether → **ice highway** | lava + ghasts → cobble tunnel → piglins (wear gold) → rails → boat on blue ice | ghast |
 | Chests on the floor → **item sorter** | one chest full → many chests → hoppers → hopper + comparator filter | your own mess |
 | Wheat by hand → **auto farm** | trampled by jumping → fence → villager farmer + composter → hopper minecart | rabbit / chicken |
-Done already (don't repeat): raid farm (mc-raid), cobblestone generator (mc-cobblegen).
+Done already (don't repeat): raid farm, cobblestone generator.
+
+## Checklist before you call a script done
+- [ ] Hook = primitive version + the threat in the first ~3 s
+- [ ] One named antagonist mob for the whole ladder; every attack cleverer than the last
+- [ ] Every rung = a visible failure + a fix (block + place); connectors So / But / Except, never "and then"
+- [ ] Every rung rule has a FACTS.md row (Gemini answer + version) and was tested in-game
+- [ ] About every second rung named with the community's real stage name
+- [ ] Twist rung answers "why is the build shaped like that?"
+- [ ] Last line: "Congratulations, you have built a [build]." Nothing after it
+- [ ] Word count inside the Pace table; `scripts/syllables.py` passes; `mc-script-critic` passed
+- [ ] Title = start state → end state; EN + ID titles
