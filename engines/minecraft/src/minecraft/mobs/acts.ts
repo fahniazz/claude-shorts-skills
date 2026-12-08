@@ -28,10 +28,10 @@ export type ActKind = "tap" | "wave" | "talk" | "point" | "headDrop" | "nod" | "
   //   illagers: aim, charge, fire (pillager crossbow), swing (vindicator axe / player sword), cast (evoker), cross
   //   ravager: bite, stun, roar, charge; vex: charge (+ phase)
   //   player: hold (an item in a hand), drink, block, clank (shield), swing (sword), bell (aimed use-swing), totem, throw
-  //   villager: bed, sitUp, jumpOut, wave; sheep: wool
+  //   villager: bed, sitUp, jumpOut, wave; sheep: wool, shear
   | "glowing" | "tag" | "captain" | "phase" | "aim" | "charge" | "fire" | "swing" | "cast" | "cross"
   | "bite" | "stun" | "roar" | "hold" | "drink" | "block" | "clank" | "bell" | "totem" | "throw"
-  | "bed" | "sitUp" | "jumpOut" | "wool"
+  | "bed" | "sitUp" | "jumpOut" | "wool" | "shear"
   // itw-02 Wave A (here + mobs/itw2.ts; formats in projects/itw-02/FX.md "## actors")
   //   babies: curl (knees to chest, uncurls with a stretch), kick, wriggle, fists (fist wave), sneeze, scream, armsUp
   //   carriers: carry (high over the head / in the arms / twins, one per arm; Actors.tsx moves the babies onto the hands)
@@ -82,7 +82,13 @@ export type ActKind = "tap" | "wave" | "talk" | "point" | "headDrop" | "nod" | "
   | "headShake"
   // mc-villager pass 3 (06a): handsBehindBack = humanoid: both hands tucked behind the back (hiding something),
   // eased in over `ein` (default 7, small overshoot), held `len` (default 24) with a shifty sway, out over `eout` (10)
-  | "handsBehindBack";
+  | "handsBehindBack"
+  // no-sleep-town (projects/no-sleep-town/FX.md): perch = phantom: wings fold in over `ein` (default 8) from f and stay
+  // folded `len` (default: for good), out over `eout` (8); a perched idle (head bob, a wing ruffle) (mobs/phantom.ts).
+  // blink = player / humanoid (B1): eyes shut by a face texture swap in the head (mobs/blink.ts): no `every` = lids at
+  // `amt` (1 shut, default; 0.5 heavy lids: the whites covered) for `len` (default 3 = a quick blink), `ein` / `eout` step
+  // through heavy lids; `every` n = a 3 f blink every n frames over `len`, lids at `amt` (default 0 = open) between
+  | "perch" | "blink";
 /** a full-body pose: arm / leg euler offsets (rad, model space ZYX) and joint bends (rad; elbows - = forearm forward,
  *  knees + = shin back), head [yaw, pitch]. Poses blend by weight (normalised when they overlap). */
 export type Joints = {
@@ -124,7 +130,7 @@ export type Act = {
   from?: [number, number, number]; to?: [number, number, number];
   /** throw: the arc's peak over the straight line (blocks, default 1.5) */
   height?: number;
-  /** cast: the spell mote colour; wool: the dye colour (both "#rrggbb") */
+  /** cast: the spell mote colour; wool: the dye colour; shear: the tuft colour (both "#rrggbb") */
   color?: string;
   /** tag: text size (1 = the game's) */
   size?: number;

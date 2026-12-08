@@ -13,6 +13,7 @@ import { modelFor } from "./mobs/models";
 import { syncArmor, syncObjectGlint } from "./mobs/armor";
 import { itemMesh } from "./props/Item";
 import { handCube } from "./props/HandCube";
+import { TORCH_KEY, syncTorch, torchObject } from "./props/Torch";
 import { CastCard, type CastDraw } from "./cast/CastCard";
 import { townsfolk } from "./cast/toon";
 import { buildBackHouse, growMax, syncBackHouse, type BackHouseCue } from "./BackHouse";
@@ -252,7 +253,12 @@ const MobActor: React.FC<{ m: CompiledWorld["mobs"][number]; lw: LoadedWorld; ag
   const humanoid = model?.rig === "humanoid";
   const heldObjs = useMemo(() => new Map(held.map((p) => [p.id, humanoid ? heldObject(p, lw) : { obj: propObject(p, lw, 16, true, m.mob === "villager" ? 0.55 : 0.85), grip: "tool" as HeldGrip }])), [held, lw, m.mob, humanoid]);
   const heldId = cue?.held !== undefined ? cue.held : held[0]?.id ?? null;
-  const cur0 = heldId ? heldObjs.get(heldId) : undefined;
+  const cur00 = heldId ? heldObjs.get(heldId) : undefined;
+  // no-sleep-town R2: held "torch" with no staged prop of that id = the built-in lit torch (props/Torch.ts)
+  const torchRef = useRef<THREE.Group | null>(null);
+  if (humanoid && heldId === "torch" && !cur00 && !torchRef.current) torchRef.current = torchObject(lw.textures[TORCH_KEY]);
+  const cur0 = humanoid && heldId === "torch" && !cur00 && torchRef.current ? { obj: torchRef.current as THREE.Object3D | null, grip: "hang" as HeldGrip } : cur00;
+  if (cur0 && cur0.obj === torchRef.current) syncTorch(torchRef.current, age + seed * 7, seed, cue?.heldPop ?? 1);
   // itw-02: a place act's block in the hand (from the wind-up to the contact)
   const pb = humanoid ? placeBlockAt(cue?.acts, cue?.frame ?? 0) : null;
   const cubes = useMemo(() => new Map<string, THREE.Object3D>(), [lw]);

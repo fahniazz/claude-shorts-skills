@@ -8,7 +8,7 @@ export type Cube = { uv: [number, number]; o: V3; s: V3; g?: number; mirror?: bo
 export type Part = { name: string; at?: V3; rot?: V3; cubes: Cube[]; kids?: Part[];
   /** a joint across the part at this pixel y (part space): the mesh bends there (elbow / knee), see Mob.tsx */
   bend?: number };
-export type Rig = "quadruped" | "humanoid" | "villager" | "horse" | "creeper" | "illager" | "ravager" | "vex";
+export type Rig = "quadruped" | "humanoid" | "villager" | "horse" | "creeper" | "illager" | "ravager" | "vex" | "phantom";
 export type MobModel = {
   /** texture size in pixels (UVs are divided by it) */
   tex: [number, number];
@@ -143,7 +143,9 @@ export const PLAYER_ITEM_TEX = ["entity/shield/shield_base_nopattern", "item/omi
   // mc-villager R7: a lead (pov `present`, shot 02) and the golden apple (shot 20)
   "item/lead", "item/golden_apple",
   // mc-villager B1: the splash potion (bottle + liquid overlay, drawn tinted as one sprite: props/PotionItem.ts)
-  "item/splash_potion", "item/potion_overlay"];
+  "item/splash_potion", "item/potion_overlay",
+  // no-sleep-town R2: the held torch (held / crowd item "torch": props/Torch.ts; not drawn as a hand sprite)
+  "block/torch"];
 const PLAYER_WIDE: MobModel = { tex: [64, 64], rig: "humanoid", head: "head", defaultTexture: "entity/player/wide/steve", textures: (t) => t.startsWith("entity/player/wide/"), parts: humanoid("wide"),
   slots: PLAYER_ITEM_TEX.map((tex) => ({ tex })) };
 const PLAYER_SLIM: MobModel = { ...PLAYER_WIDE, defaultTexture: "entity/player/slim/alex", textures: (t) => t.startsWith("entity/player/slim/"), parts: humanoid("slim") };
@@ -340,11 +342,33 @@ const ZOMBIE_VILLAGER: MobModel = {
   ],
 };
 
+/** no-sleep-town R1: PhantomModel (1.21, 64x64): body (pitched -0.1), head (pitched 0.2) with the eyes layer
+ *  (entity/phantom_eyes, slot 1, drawn emissive by mobs/phantom.ts), two-segment wings (base 6x2x9, tip 13x1x9) and a
+ *  two-segment tail. A root at y 23 px puts the belly on the path point (a perched phantom sits ON the block). Flap,
+ *  tail and the `perch` act (wings folded) in mobs/phantom.ts. */
+const PHANTOM: MobModel = {
+  tex: [64, 64], rig: "phantom", head: "head", defaultTexture: "entity/phantom", textures: (t) => t === "entity/phantom",
+  slots: [{ tex: "entity/phantom_eyes" }],
+  parts: [
+    { name: "phantom_root", at: [0, 23, 0], cubes: [], kids: [
+      { name: "body", rot: [-0.1, 0, 0], cubes: [c(0, 8, [-3, -2, -8], [5, 3, 9])], kids: [
+        { name: "tail_base", at: [0, -2, 1], cubes: [c(3, 20, [-2, 0, 0], [3, 2, 6])], kids: [
+          { name: "tail_tip", at: [0, 0.5, 6], cubes: [c(4, 29, [-1, 0, 0], [1, 1, 6])] }] },
+        { name: "left_wing_base", at: [2, -2, -8], rot: [0, 0, 0.1], cubes: [c(23, 12, [0, 0, 0], [6, 2, 9])], kids: [
+          { name: "left_wing_tip", at: [6, 0, 0], rot: [0, 0, 0.1], cubes: [c(16, 24, [0, 0, 0], [13, 1, 9])] }] },
+        { name: "right_wing_base", at: [-3, -2, -8], rot: [0, 0, -0.1], cubes: [c(23, 12, [-6, 0, 0], [6, 2, 9], { mirror: true })], kids: [
+          { name: "right_wing_tip", at: [-6, 0, 0], rot: [0, 0, -0.1], cubes: [c(16, 24, [-13, 0, 0], [13, 1, 9], { mirror: true })] }] },
+        { name: "head", at: [0, 1, -7], rot: [0.2, 0, 0], cubes: [c(0, 0, [-4, -2, -5], [7, 3, 5]), c(0, 0, [-4, -2, -5], [7, 3, 5], { layer: 1, g: 0.03 })] },
+      ] },
+    ] },
+  ],
+};
+
 /** mob id -> model; player picks wide/slim from the texture path */
 export const MOB_MODELS: Record<string, MobModel> = {
   cow: COW, pig: PIG, sheep: SHEEP, horse: HORSE, creeper: CREEPER, zombie: ZOMBIE, skeleton: SKELETON, villager: VILLAGER, player: PLAYER_WIDE,
   witch: WITCH, chicken: CHICKEN, pillager: PILLAGER, vindicator: VINDICATOR, evoker: EVOKER, ravager: RAVAGER, vex: VEX,
-  zombified_piglin: ZOMBIFIED_PIGLIN, zombie_villager: ZOMBIE_VILLAGER,
+  zombified_piglin: ZOMBIFIED_PIGLIN, zombie_villager: ZOMBIE_VILLAGER, phantom: PHANTOM,
 };
 /** the texture of a model slot by its key (undefined when the set was staged without it) */
 export const slotIndex = (model: MobModel, key: string) => (model.slots ?? []).findIndex((s) => s.tex === key);

@@ -1249,3 +1249,13 @@ export type VillagerFxDir = import("./VillagerFx").VillagerFxDir & {
   /** R3 the "Difficulty: Normal" -> "Hard" button: a 6 f roll + red pulse (VillagerHud.tsx) */
   difficulty?: import("./VillagerHud").DifficultySpec;
 };
+
+// ---- Wave A (no-sleep-town) fx: R1 the phantom flock (PhantomFx.tsx) + the phantom mob (mobs/models.ts PHANTOM,
+// mobs/phantom.ts: flap, `perch` act), R2 held / crowd item "torch" (props/Torch.ts), B1 `blink` act (mobs/blink.ts).
+// projects/no-sleep-town/FX.md
+export type NoSleepFxDir = {
+  /** R1 hundreds of instanced phantoms circling a centre (radius / height bands, speed), keyed keep-out `holes`
+   *  (the sky over one house empties), `dives` onto a target area and back up; dark silhouettes with glowing eye dots
+   *  that never shrink under `eyePx` (PhantomFx.tsx) */
+  phantoms?: import("./PhantomFx").PhantomFlockSpec[];
+};

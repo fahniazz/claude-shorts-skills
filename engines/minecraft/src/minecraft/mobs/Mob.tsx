@@ -21,6 +21,9 @@ import { useThree } from "@react-three/fiber";
 import { chickState, ghostLook } from "./chick";
 import { buildThunder, piglinIdle, syncThunder } from "./thunder";
 import { BLOCK_DISPLAY, blockItem, isBlockItem } from "../props/BlockItem";
+import { phantomEyes, posePhantom } from "./phantom";
+import { blinkLid, syncBlink } from "./blink";
+import { TORCH_KEY } from "../props/Torch";
 
 /** the joint of a bending part: mid turns half, low the full angle (about the part's x axis) */
 export type Bend = { mid: THREE.Bone; low: THREE.Bone; at: number };
@@ -227,6 +230,8 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
   if (model.idle === "witch") witchIdle(model, parts, at, yawRad, pose);
   if (model.idle === "chicken") chickenIdle(parts, pose);
   if (model.idle === "piglin") piglinIdle(parts, pose);
+  // no-sleep-town R1: the phantom's flap, tail and perch (mobs/phantom.ts)
+  if (model.rig === "phantom") posePhantom(parts, pose);
 };
 
 /** a chicken's idle on the quadruped rig: a quick head bob, a peck at the ground now and then (seeded), a wing ruffle,
@@ -393,6 +398,7 @@ const buildHands = (model: MobModel, parts: Map<string, THREE.Group>, slots: THR
   if (model.rig === "humanoid") {
     for (const k of PLAYER_ITEM_TEX) {
       if (k === POTION_OVERLAY) continue;   // mc-villager B1: only drawn under the bottle
+      if (k === TORCH_KEY) continue;        // no-sleep-town R2: the torch is a held object (props/Torch.ts)
       const t = k === POTION_KEY ? potionTex(tex(k), tex(POTION_OVERLAY)) : tex(k);
       if (!t) continue;
       for (const side of ["r", "l"] as const) {
@@ -432,6 +438,7 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     const tex = [model.noRed ? recolourRed(base, model.noRed) : base, ...slots];
     const tints = [undefined, ...(model.slots ?? []).map((s) => s.tint)];
     const b = buildMob(model, tex, tints);
+    if (model.rig === "phantom") phantomEyes(b.root);
     // the body's rest size (blocks, before the model / baby scale): half width incl. arms, height incl. hat
     b.root.updateMatrixWorld(true);
     const box = new THREE.Box3();
@@ -451,7 +458,7 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     const hands = buildHands(model, b.parts, slots, tex[0]);
     // mc-thunder: the piglin's sword, the charged creeper's swirl shell
     const thunder = buildThunder(model, b.parts, slots);
-    return { ...b, digits, size, hands, thunder };
+    return { ...b, digits, size, hands, thunder, skin0: tex[0], blink: {} as { skins?: [THREE.Texture, THREE.Texture] | null } };
   }, [model, skin, slots]);
   const yawRad = (-facing * Math.PI) / 180;
   const atV = useMemo(() => new THREE.Vector3(...at), [at]);
@@ -625,11 +632,11 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
   // the fuse flash: every material glows white (the game's white overlay), off again between flashes; the hurt
   // overlay pulls every skin toward red; a spawning mob fades in (transparent only while it fades)
   const red = life?.red ?? 0, opacity = (life?.opacity ?? 1) * rs.opacity * (ck.ghost ? 1 - Math.min(1, ck.ghost.w) : 1);
-  const wool = rs.wool, charging = rs.vexCharge > 0.5;
+  const wool = rs.wool, sheared = rs.sheared, charging = rs.vexCharge > 0.5;
   useLayoutEffect(() => {
     const w = white ?? 0;
-    const key = `${w}|${red}|${opacity}|${wool?.map((v) => v.toFixed(3)).join(",") ?? ""}|${charging}`;
-    if (key === (built.root.userData.fxKey ?? "0|0|1||false")) return;
+    const key = `${w}|${red}|${opacity}|${wool?.map((v) => v.toFixed(3)).join(",") ?? ""}|${charging}|${sheared}`;
+    if (key === (built.root.userData.fxKey ?? "0|0|1||false|false")) return;
     built.root.userData.fxKey = key;
     built.root.traverse((o) => {
       const m = (o as THREE.Mesh).material as THREE.MeshLambertMaterial | THREE.MeshLambertMaterial[] | undefined;
@@ -642,6 +649,8 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
         const base = (x.userData.baseColor ??= x.color.clone()) as THREE.Color;
         // sheep wool dyed (the wool slot multiplied by the dye colour)
         const dye = wool && x.userData.slot === built.hands.woolLayer ? wool : [1, 1, 1];
+        // shear: the wool layer's meshes are hidden (bare sheep body underneath)
+        if (x.userData.slot === built.hands.woolLayer && built.hands.woolLayer > 0) o.visible = !sheared;
         x.color.setRGB(base.r * dye[0] * (1 + 0.25 * red), base.g * dye[1] * (1 - 0.55 * red), base.b * dye[2] * (1 - 0.55 * red));
         const tr = opacity < 0.999;
         if (x.transparent !== tr) { x.transparent = tr; x.needsUpdate = true; }
@@ -701,6 +710,12 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
   useLayoutEffect(() => { ghostLook(built.root, ck.ghost); });
   // mc-thunder R4: the charged swirl (scroll, pulse)
   useLayoutEffect(() => { syncThunder(built.thunder, pose.acts, frame, pose.age); });
+  // no-sleep-town B1: eyes shut / heavy lids (a face texture swap in the head, mobs/blink.ts)
+  useLayoutEffect(() => {
+    if (model.rig !== "humanoid" || model.tex[1] !== 64) return;
+    const lid = blinkLid(pose.acts, frame);
+    if (lid > 0 || built.blink.skins) syncBlink(built.parts.get(model.head), built.skin0, lid, built.blink);
+  });
   return (
     <group ref={farG}>
       <group position={sqAt} scale={sq}><group position={[-sqAt[0], -sqAt[1], -sqAt[2]]}>

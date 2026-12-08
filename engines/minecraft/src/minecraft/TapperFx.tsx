@@ -183,6 +183,8 @@ export const tapperMobCue = (d: D, id: string, f: number, cue: MobCue | undefine
   if (at) {
     const fix = (t: V3): V3 => [at[0] + (t[0] - at[0]) / s, at[1] + (t[1] - at[1]) / s, at[2] + (t[2] - at[2]) / s];
     if (out.acts) out.acts = out.acts.map((a) => (a.target ? { ...a, target: fix(a.target) } : a));
+    // no-sleep-town R3: a bed's foot direction (`to`) moves with its head end, so a sized body lies along the bed
+    if (out.acts) out.acts = out.acts.map((a) => (a.kind === "bed" && a.to ? { ...a, to: fix(a.to as V3) } : a));
     if (out.look) out.look = fix(out.look);
   }
   return out;

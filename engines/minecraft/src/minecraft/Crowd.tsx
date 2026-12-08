@@ -14,6 +14,7 @@ import type { LoadedWorld } from "./VoxelWorld";
 import type { Act, Joints } from "./mobs/acts";
 import { Mob } from "./mobs/Mob";
 import { modelFor } from "./mobs/models";
+import { TORCH_KEY, syncTorch, torchObject } from "./props/Torch";
 import { itemMesh } from "./props/Item";
 import { fxItemTexture } from "./props/FxItems";
 import { c01, rnd, smooth, type V3 } from "./fxCommon";
@@ -62,6 +63,9 @@ export type CrowdSpec = {
    *  staged item slot) or "block/cobblestone" (a cube); a list = a seeded pick per member. `holdShare` = fraction
    *  of members that hold one (default 1) */
   items?: Record<string, string | string[]>; holdShare?: number;
+  /** no-sleep-town R2: item "torch" = a lit torch (props/Torch.ts: flame motes, glow); the first `torchLights` torch
+   *  holders (by member index, default 6) also carry a warm flickering point light (lights are costly: keep it small) */
+  torchLights?: number;
   /** itw-02: walk single file along a polyline (feet points) instead of standing in the area: member i starts `gap`
    *  blocks (default 1.1) behind member i-1 (queued back along the first segment), walks from f0 at `speed` blocks/s
    *  (default 1.6; run: 3.2) and stops in file at the end. Faces along the path; y follows the polyline */
@@ -218,7 +222,10 @@ const MemberMob: React.FC<{ lw: LoadedWorld; tpl: LoadedWorld["world"]["mobs"][n
   // itw-02: the family item: a pickaxe from the template's item slots (a hold act), or a block cube in the fist
   const item = memberItem(s, m, tpl.id);
   const cube = useMemo(() => (item?.startsWith("block/") ? handCube(item, lw) : null), [item, lw]);
-  const acts = useMemo(() => (item && !cube ? [...acts0, { f: -100000, kind: "hold", item, ein: 0 } as Act] : acts0), [acts0, item, cube]);
+  // no-sleep-town R2: a lit torch (upright "hang" grip), a light on the first `torchLights` members
+  const torch = useMemo(() => (item === "torch" ? torchObject(lw.textures[TORCH_KEY], m.idx < (s.torchLights ?? 6)) : null), [item, lw, m.idx, s.torchLights]);
+  if (torch) syncTorch(torch, (frame / KEY_FPS) * 20 + m.t, m.seed);
+  const acts = useMemo(() => (item && !cube && !torch ? [...acts0, { f: -100000, kind: "hold", item, ein: 0 } as Act] : acts0), [acts0, item, cube, torch]);
   const model = modelFor(tpl.mob, tpl.textures[0]);
   const skin = useMemo(() => tpl.textures.map((t) => lw.textures[t]), [tpl, lw]);
   const slots = useMemo(() => tpl.slots.map((t) => lw.textures[t]), [tpl, lw]);
@@ -227,7 +234,7 @@ const MemberMob: React.FC<{ lw: LoadedWorld; tpl: LoadedWorld["world"]["mobs"][n
   if (!model) return null;
   const humanoid = model.rig === "humanoid";
   const age = (frame / KEY_FPS) * 20 + m.t;
-  const body = <Mob model={model} skin={skin} slots={slots} at={st.at} facing={st.facing} baby={tpl.baby} tilt={st.tilt} held={humanoid ? cube : null} grip={cube ? "block" : undefined}
+  const body = <Mob model={model} skin={skin} slots={slots} at={st.at} facing={st.facing} baby={tpl.baby} tilt={st.tilt} held={humanoid ? cube ?? torch : null} grip={cube ? "block" : torch ? "hang" : undefined}
     pose={{ age, action: st.walk ? (s.surge?.run || s.path?.run ? "run" : "walk") : "idle", seed: m.seed, look, acts: humanoid ? acts : undefined, frame }} />;
   return m.scale === 1 ? body : <group position={st.at} scale={m.scale}><group position={[-st.at[0], -st.at[1], -st.at[2]]}>{body}</group></group>;
 };

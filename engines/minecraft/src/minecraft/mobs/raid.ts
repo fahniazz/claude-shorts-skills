@@ -10,8 +10,8 @@
 //   vex      wing flap + hover + arm sway (VexModel), charge (sword up, charging face), phase (see-through dip)
 //   player   hold, drink (bottle, purple face light, swirl motes), block / clank (off-hand shield), swing (sword),
 //            bell (aimed use-swing, acts.ts), totem (held up, glowing), throw (flight + land on the back)
-//   villager bed (lying on the back), sitUp, jumpOut, wave
-//   sheep    wool (tint change with orange spell motes)
+//   villager bed (lying on the back), sitUp, jumpOut, wave (bed / sitUp / jumpOut: the player too, no-sleep-town R3)
+//   sheep    wool (tint change with orange spell motes), shear (wool layer off + white tufts)
 //   any mob  glowing (outline), tag (name tag), captain (ominous banner on the head), phase
 import * as THREE from "three";
 import type { MobModel } from "./models";
@@ -51,6 +51,8 @@ export type RaidState = {
   tag: { text: string; size: number; k: number } | null;
   captain: boolean;
   wool: [number, number, number] | null;
+  /** shear: the wool layer is gone (bare sheep) */
+  sheared: boolean;
   opacity: number;
   /** particles, mob-local like life.ts puffs (x = its left, y up, z forward; feet origin) */
   motes: Puff[];
@@ -91,7 +93,7 @@ export const raidState = (model: MobModel, acts: Act[] | undefined, frame: numbe
   at: [number, number, number], yawRad: number, s: number, def: RaidDefaults = {}): RaidState => {
   const rs: RaidState = {
     glow: def.glowing ?? 0, glowPx: 4, tag: def.tag ? { text: def.tag, size: def.tagSize ?? 1, k: 1 } : null, captain: !!def.captain,
-    wool: null, opacity: def.opacity ?? 1, motes: [], faceLight: 0, hands: { r: null, l: null }, block: 0, flash: 0, totem: 0,
+    wool: null, sheared: false, opacity: def.opacity ?? 1, motes: [], faceLight: 0, hands: { r: null, l: null }, block: 0, flash: 0, totem: 0,
     root: null, rear: null, body: { dy: 0, pitch: 0, roll: 0, yaw: 0, fwd: 0 }, look: null,
     crossbow: -1, armed: model.arms !== "crossed", aim: 0, charge: 0, pull: 0, recoil: 0, attack: -1, cast: 0,
     bite: -1, stun: 0, stunTicks: 0, roar: 0, rush: 0, vexCharge: 0, wave: 0, waveT: 0,
@@ -125,6 +127,12 @@ export const raidState = (model: MobModel, acts: Act[] | undefined, frame: numbe
       if (ein > 0) spellMotes(rs.motes, frame, a.f - 4, ein + 14, hex("#c08a3a"), seed + a.f, 0.6, 1.3, 14);
     }
     rs.wool = cur;
+    // shear: the wool layer comes off on the frame, with a white tuft puff
+    for (const a of kindsHere(A, ["shear"])) {
+      if (frame < a.f - 2) continue;
+      if (frame >= a.f) rs.sheared = true;
+      spellMotes(rs.motes, frame, a.f - 2, 18, hex(a.color ?? "#f4f4f4"), seed + a.f + 7, 0.7, 1.0, 16);
+    }
   }
 
   // ---------------------------------------------------------------- illagers
@@ -273,7 +281,8 @@ export const raidState = (model: MobModel, acts: Act[] | undefined, frame: numbe
         }
       }
     }
-    rs.root = throwRoot(A, frame, s);
+    // no-sleep-town R3: the player in bed too (bed / sitUp / jumpOut; an 8 px head, so the hip sits 20 px from the crown)
+    rs.root = throwRoot(A, frame, s) ?? (model.defaultTexture?.startsWith("entity/player/") ? bedRoot(A, frame, at, yawRad, s, 8 / 16 + 0.75) : null);
   }
   return rs;
 };
@@ -302,7 +311,7 @@ const handMotes = (out: Puff[], frame: number, f0: number, len: number, col: [nu
  *  mattress (the head sinks 0.4 px into the pillow, the robe just touches); lies down from the path pose over `ein`
  *  frames centred on the bed's f (a small crouch, then it tips back, the hips land, a settle bounce); sit up; jump out
  *  to the path position. The whole body turns about the hip (head, arms, legs stay on it); the head looks from it. */
-const bedRoot = (A: Act[], frame: number, at: [number, number, number], yawRad: number, s: number): RootPose | null => {
+const bedRoot = (A: Act[], frame: number, at: [number, number, number], yawRad: number, s: number, crownHip = 10 / 16 + 0.75): RootPose | null => {
   const ein0 = (a: Act) => Math.max(0, a.ein ?? 8);
   const bed = kindsHere(A, ["bed"]).filter((a) => a.target && frame >= a.f - ein0(a) / 2).pop();
   if (!bed || !bed.target) return null;
@@ -312,7 +321,7 @@ const bedRoot = (A: Act[], frame: number, at: [number, number, number], yawRad: 
   const bedYaw = Math.atan2(d.x, d.z);
   let dYaw = yawRad - bedYaw; dYaw = Math.atan2(Math.sin(dYaw), Math.cos(dYaw));
   const hipH = (3.6 / 16) * s, crown = T.clone().addScaledVector(d, 0.02);
-  const hip = crown.clone().addScaledVector(d, (10 / 16 + 0.75) * s).setY(T.y + hipH);
+  const hip = crown.clone().addScaledVector(d, crownHip * s).setY(T.y + hipH);
   const sit = kindsHere(A, ["sitUp"]).filter((a) => a.f >= bed.f && frame >= a.f - (a.ein ?? 10)).pop();
   const k = sit ? over((frame - (sit.f - (sit.ein ?? 10))) / (sit.ein ?? 10), 1.3) : 0;
   // sitting up: the hips slide back a little as the torso comes up over them (the crown stays clear of the head end)
