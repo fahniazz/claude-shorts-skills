@@ -199,6 +199,9 @@ Belum ada yang me-render short penuh di Linux, jadi anggap ini titik awal dan la
 - [@FSA-G](https://github.com/FSA-G): path dokumen yang netral, `short_qa.py --help`, dan cek TypeScript engine Minecraft di CI.
 - [@tun1r](https://github.com/tun1r): `--help` untuk `words_from_voice.py`, `contact_sheet.py` dan `beat_sheet.py`.
 - [@Divyanshgupta2580](https://github.com/Divyanshgupta2580): cek link README (lychee) di CI.
+- [@cloudgpuapp](https://github.com/cloudgpuapp): `--help` untuk `fx_diff.py`, `look_compare.py` dan `hdr_sky.py`.
+- [@Carlos-Soares706](https://github.com/Carlos-Soares706): satu helper pencari Chrome untuk semua script render, dan template bug report.
+- [@Primo2004](https://github.com/Primo2004): phantom, obor di tangan, kedip, player di kasur dan gunting domba di engine Minecraft.
 
 ## Suka? Kasih ⭐
 
