@@ -22,7 +22,7 @@ How the look works and what each number does: `references/PBR_LOOK.md`.
 
 ## Start a new short in this look
 1. Copy this folder to `src/videos/<name>/` and the sandbox entry to `src/sandboxes/<name>/index.tsx`, fixing its import path.
-2. Copy these scripts into `scripts/`: `templates/scripts/court-stills.mjs` (change its entry path), `look_compare.py` and `hdr_sky.py`.
+2. Copy these scripts into `scripts/`: `templates/scripts/court-stills.mjs` (change its entry path) with its helper folder `templates/scripts/lib/` (as `scripts/lib/`), `look_compare.py` and `hdr_sky.py`.
 3. Put the HDRI and sky jpg into `public/<name>/` and update the two `staticFile` paths in `world.ts`.
 4. Replace the set in `world.ts`, keeping the IBL, sun and grass systems. Replace `camAt`/`MARKS`. Keep the post chain and the dissolve.
    Never use a hard cut inside a place: move the camera. A change of place gets an 8 f dissolve.

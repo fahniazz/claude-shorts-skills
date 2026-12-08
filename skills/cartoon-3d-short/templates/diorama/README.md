@@ -19,7 +19,7 @@ The full knob table, court vs diorama, is in `references/PBR_LOOK.md` → "Own s
 
 ## Start a new short in this style
 1. Copy this folder to `src/videos/<name>/` and `sandbox_index.tsx` to `src/sandboxes/<name>/index.tsx`, fixing its import path.
-2. Copy `templates/scripts/diorama-stills.mjs` to `scripts/<name>-stills.mjs`, setting its entry path. Also copy `hdr_sky.py`.
+2. Copy `templates/scripts/diorama-stills.mjs` to `scripts/<name>-stills.mjs`, setting its entry path. Also copy the helper folder `templates/scripts/lib/` to `scripts/lib/`, and `hdr_sky.py`.
 3. Put the HDRI and sky jpg into `public/<name>/` and update the two `staticFile` paths in `world.ts`. They read `court/…` now.
 4. Replace the set in `world.ts`, keeping IBL, sun, fill, grass and `TRAMPLED`. Replace `camAt`/`MARKS`, and push a `TRAMPLED` spot for every place a character stands on grass.
 5. Camera rules:

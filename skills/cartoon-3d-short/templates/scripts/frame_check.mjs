@@ -7,17 +7,8 @@ import { bundle } from "./lib/bundle.mjs"; // self-cleaning wrapper of @remotion
 import { renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path";
 import os from "node:os";
+import { browserExecutable, chromiumOptions } from "./lib/chrome.mjs";
 const [step = "6", from = "0", to] = process.argv.slice(2);
-// Chrome to render with: CHROME_PATH if set, else the usual Windows/macOS install, else null (Remotion uses its own browser)
-const CHROME_CANDIDATES = [
-  "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "/usr/bin/google-chrome",
-  "/usr/bin/google-chrome-stable",
-  "/usr/bin/chromium",
-];
-const browserExecutable = process.env.CHROME_PATH || CHROME_CANDIDATES.find((p) => fs.existsSync(p)) || null;
-const chromiumOptions = { gl: process.env.REMOTION_GL || "angle" };
 const inputProps = { frameCheck: true };
 const serveUrl = await bundle({ entryPoint: path.resolve(process.env.BRIDGE_ENTRY || "src/index.ts"), publicDir: path.resolve("public") });
 const composition = await selectComposition({ serveUrl, id: process.env.COMP || "TigaJenderal", browserExecutable, chromiumOptions, inputProps });
