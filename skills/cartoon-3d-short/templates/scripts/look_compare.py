@@ -1,11 +1,23 @@
 # usage: python scripts/look_compare.py <roundDir> <out.jpg> [frame:refTime ...]
 # reference frames: $LOOK_REF/f_<time>.jpg (default ref_private/study/cart/full), extracted with ffmpeg; never published
 # side-by-side ours | reference per pair, 432x768 each, plus simple metrics printed per pair
-import sys, os
+import argparse
+import os
+
+parser = argparse.ArgumentParser(
+    description="Create a contact sheet comparing rendered and reference frames.",
+    epilog="Example: python look_compare.py frames comparison.jpg 9:0.3 82:10.6",
+)
+parser.add_argument("round_dir", help="directory of rendered frames")
+parser.add_argument("out", help="output JPEG")
+parser.add_argument("pairs", metavar="frame:refTime", nargs="*", default=["9:0.3", "82:10.6"],
+                    help="comparison pairs (default: %(default)s)")
+args = parser.parse_args()
+
 from PIL import Image, ImageStat
 import numpy as np
-rd, out = sys.argv[1], sys.argv[2]
-pairs = [a.split(':') for a in (sys.argv[3:] or ['9:0.3', '82:10.6'])]
+rd, out = args.round_dir, args.out
+pairs = [a.split(':') for a in args.pairs]
 W, H = 432, 768
 sheet = Image.new('RGB', (len(pairs) * (2 * W + 16), H), 'white')
 def metrics(im):
