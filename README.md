@@ -4,7 +4,7 @@
 
 [![check](https://github.com/fahniazz/claude-shorts-skills/actions/workflows/check.yml/badge.svg)](https://github.com/fahniazz/claude-shorts-skills/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/fahniazz/claude-shorts-skills?style=social)](https://github.com/fahniazz/claude-shorts-skills/stargazers)
 
-Four [Claude Code](https://claude.com/claude-code) skills for making vertical short videos (YouTube Shorts, TikTok, Reels) on your own PC: animated 3D story shorts, word-synced captions, Minecraft short scripts, and code-driven Minecraft story videos. The repo also includes the [Minecraft render engine](engines/minecraft) those videos use. No AI video generator: the picture is rendered with three.js inside [Remotion](https://www.remotion.dev/).
+Four [Claude Code](https://claude.com/claude-code) skills (they also work in Codex and Antigravity) for making vertical short videos (YouTube Shorts, TikTok, Reels) on your own PC: animated 3D story shorts, word-synced captions, Minecraft short scripts, and code-driven Minecraft story videos. The repo also includes the [Minecraft render engine](engines/minecraft) those videos use. No AI video generator: the picture is rendered with three.js inside [Remotion](https://www.remotion.dev/).
 
 ## Made with these skills
 
@@ -64,13 +64,34 @@ Every frame is rendered on a home PC with three.js inside Remotion; no AI video 
 Step-by-step guide for beginners (Windows): [README.id.md](README.id.md) (Indonesian).
 
 1. Clone this repo.
-2. Copy the skills you want into `~/.claude/skills/`:
+2. From the repo folder, install the skills:
    ```bash
-   cp -r skills/* ~/.claude/skills/
+   node install.mjs
    ```
-   For `minecraft-story`, also install its sub-agents with `node ~/.claude/skills/minecraft-story/scripts/install.mjs` and start a new Claude Code session.
+   This links every skill into the skills folder of Claude Code, Codex and Antigravity (see [Other agents](#other-agents-codex-antigravity)), and installs the `minecraft-story` sub-agents for Claude Code. A `git pull` later updates all of them. Start a new session afterwards.
 3. Install the tools the video skills use: Node 20+, [Remotion](https://www.remotion.dev/) with `@remotion/three`, Python 3 and ffmpeg.
 4. In Claude Code, ask for example: *"Use the cartoon short skill and make a short about the first elevator brake."*
+
+### Other agents (Codex, Antigravity)
+
+The skills use the open [Agent Skills](https://agentskills.io) format (a folder with a `SKILL.md`), so the same folders work in other agents. Only the folder each agent reads differs:
+
+| Agent | Personal skills folder | Per-project folder |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+| Antigravity | `~/.gemini/config/skills/` | `.agents/skills/` |
+
+`node install.mjs` fills all three. Useful options (`node install.mjs --help` lists them all):
+
+- `--target codex,antigravity`: only these agents.
+- `--only captions,cartoon-3d-short`: only these skills.
+- `--copy`: copy instead of linking, if you want to delete the clone (re-run after each update).
+- `--dest <dir>`: a different folder, e.g. a project's `.agents/skills`, with one `--target`.
+
+`minecraft-story` is **Claude Code only**: it runs Claude Code sub-agents and hooks, so the installer skips it for Codex and Antigravity. `minecraft-shorts` reads two notes from it (`VOICE.md`, `SERIES_LOG.md`); in Codex or Antigravity add them with `node install.mjs --include-claude-only --only minecraft-story`.
+
+The repo's own instructions live in [`AGENTS.md`](AGENTS.md), which Codex and Antigravity read; `CLAUDE.md` only imports it.
 
 ### macOS
 
@@ -87,10 +108,9 @@ pip3 install pillow numpy
 # 2. Claude Code (run `claude` once and log in)
 curl -fsSL https://claude.ai/install.sh | bash
 
-# 3. + 4. Get the skills and copy them into Claude's folder
+# 3. + 4. Get the skills and install them (links them into each agent's skills folder)
 git clone https://github.com/fahniazz/claude-shorts-skills
-mkdir -p ~/.claude/skills && cp -r claude-shorts-skills/skills/* ~/.claude/skills/
-node ~/.claude/skills/minecraft-story/scripts/install.mjs   # only for minecraft-story
+node claude-shorts-skills/install.mjs
 
 # 5. A Remotion project to render in
 npx create-video@latest

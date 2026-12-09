@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Empat *skill* [Claude Code](https://claude.com/claude-code) untuk bikin video pendek vertikal (YouTube Shorts, TikTok, Reels) langsung di PC sendiri:
+Empat *skill* [Claude Code](https://claude.com/claude-code) (juga jalan di Codex dan Antigravity) untuk bikin video pendek vertikal (YouTube Shorts, TikTok, Reels) langsung di PC sendiri:
 
 | Skill | Gunanya |
 |---|---|
@@ -88,24 +88,40 @@ Tutup PowerShell lalu buka lagi, jalankan `claude` sekali, lalu login dengan aku
 git clone https://github.com/fahniazz/claude-shorts-skills
 ```
 
-### 4. Salin skill ke folder Claude
+### 4. Pasang skill
 
 ```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills"
-Copy-Item -Recurse -Force claude-shorts-skills\skills\* "$HOME\.claude\skills\"
+node claude-shorts-skills\install.mjs
 ```
 
 macOS / Linux:
 
 ```bash
-mkdir -p ~/.claude/skills && cp -r claude-shorts-skills/skills/* ~/.claude/skills/
+node claude-shorts-skills/install.mjs
 ```
 
-Kalau memakai `minecraft-story`, pasang juga agent-nya:
+Perintah ini menautkan semua skill ke folder skill Claude Code, Codex dan Antigravity (lihat [Agent lain](#agent-lain-codex-antigravity)), sekaligus memasang agent `minecraft-story` untuk Claude Code. Nanti cukup `git pull` untuk memperbarui semuanya. Setelah itu mulai sesi baru.
 
-```powershell
-node "$HOME\.claude\skills\minecraft-story\scripts\install.mjs"
-```
+### Agent lain (Codex, Antigravity)
+
+Skill di repo ini memakai format terbuka [Agent Skills](https://agentskills.io) (folder berisi `SKILL.md`), jadi folder yang sama juga jalan di agent lain. Bedanya hanya folder yang dibaca tiap agent:
+
+| Agent | Folder skill pribadi | Folder per project |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+| Antigravity | `~/.gemini/config/skills/` | `.agents/skills/` |
+
+`node install.mjs` mengisi ketiganya. Opsi yang berguna (`node install.mjs --help` untuk semuanya):
+
+- `--target codex,antigravity`: hanya agent ini.
+- `--only captions,cartoon-3d-short`: hanya skill ini.
+- `--copy`: salin, bukan tautan, kalau folder clone mau dihapus (jalankan ulang tiap update).
+- `--dest <folder>`: folder lain, misalnya `.agents/skills` milik sebuah project, dengan satu `--target`.
+
+`minecraft-story` **hanya untuk Claude Code**: skill ini menjalankan sub-agent dan hook Claude Code, jadi installer melewatinya untuk Codex dan Antigravity. `minecraft-shorts` membaca dua catatan darinya (`VOICE.md`, `SERIES_LOG.md`); di Codex atau Antigravity tambahkan dengan `node install.mjs --include-claude-only --only minecraft-story`.
+
+Instruksi repo ini ada di [`AGENTS.md`](AGENTS.md), yang dibaca Codex dan Antigravity; `CLAUDE.md` hanya mengimpornya.
 
 ### 5. Siapkan project Remotion
 
@@ -149,17 +165,11 @@ pip3 install pillow numpy
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-**3. Ambil repo ini dan salin skill ke folder Claude**
+**3. Ambil repo ini dan pasang skill-nya**
 
 ```bash
 git clone https://github.com/fahniazz/claude-shorts-skills
-mkdir -p ~/.claude/skills && cp -r claude-shorts-skills/skills/* ~/.claude/skills/
-```
-
-Kalau memakai `minecraft-story`:
-
-```bash
-node ~/.claude/skills/minecraft-story/scripts/install.mjs
+node claude-shorts-skills/install.mjs
 ```
 
 **4. Siapkan project Remotion, lalu pakai**
