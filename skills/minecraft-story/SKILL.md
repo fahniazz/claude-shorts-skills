@@ -1,6 +1,7 @@
 ---
 name: minecraft-story
 description: Bikin video cerita Minecraft format "In this world / In this town" (fiktif, vertikal) yang dirender penuh di Remotion + three.js tanpa membuka game. Satu sutradara (sesi utama) memimpin - script dari user dikunci apa adanya (atau ditulis sekali dari ide) → cast + VO terkunci → shotlist → dunia W0 → STORYBOARD bergambar (gate) → keying per section paralel + rencana suara → draft (gate) → final 2K 60 fps + stems + captions + paket publish. Durasi = durasi VO. Pakai saat user minta video cerita Minecraft "in this world/town".
+compatibility: Claude Code only (runs Claude Code sub-agents and hooks).
 ---
 
 # Minecraft Story — satu sutradara, storyboard dulu

@@ -1,6 +1,6 @@
 # Formula C for Minecraft: "How you built X" (the evolution ladder)
 
-**The formula itself lives in one file:** `~/.claude/skills/cartoon-3d-short/references/formula-evolution-ladder.md`
+**The formula itself lives in one file:** `../../cartoon-3d-short/references/formula-evolution-ladder.md`
 (the measurements, beat table, rules, picture rules). Read it first. This file holds ONLY what changes for Minecraft.
 (Merged 2026-11-29; the old full copy is in `~/.claude/skill-backups/phase2-2026-11-29/formula-ladder.md`.)
 
