@@ -23,6 +23,13 @@ jobs:
           for f in $(git ls-files '*.mjs' '*.js'); do
             node --check "$f"
           done
+      - name: Skills follow the Agent Skills format
+        run: node scripts/validate-skills.mjs
+      - name: Installer runs
+        run: |
+          node install.mjs --help > /dev/null
+          HOME="$RUNNER_TEMP/home" node install.mjs
+          test -L "$RUNNER_TEMP/home/.agents/skills/captions"
       - name: No personal drive paths in scripts
         run: |
           if git grep -nE '^[^#/]*["'"'"'][A-Z]:[/\\](Users|animated-shorts|assets-library)' -- '*.py' '*.mjs' '*.js'; then
