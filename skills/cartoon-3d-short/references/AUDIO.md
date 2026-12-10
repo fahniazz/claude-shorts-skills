@@ -33,6 +33,8 @@ Music +3 dB, SFX −6 dB, voice unchanged (one standard, set in SKILL.md; no per
 ## Rules
 - Lock picture's time constants BEFORE making sound. Any later timing change = re-run sound.
 - **SFX = free recordings only** (CC0 or CC-BY; user rule 2026-11-11). Send the list first (name, source, link, license, beat); download only after the user's OK. No synthetic SFX.
+  Use the `sfx-library` skill for this: `sfxlib.py search` checks the local library first, then Freesound;
+  `sfxlib.py get` downloads the approved ids; `sfxlib.py credits` gives the CC BY lines for the caption.
 - Music: original score ducked under the voice. Sampled orchestra: `vsco-instruments` memory (`<ASSETS_DIR>/vsco2ce`, `inst_vsco.py`).
 - Generated SFX (Mirelo) only on request, listing the SFX first.
 - Voice: one steady tone.

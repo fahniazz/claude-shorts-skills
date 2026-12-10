@@ -33,7 +33,9 @@ bukan mengubah arah itu.
    turun, diam, dengan frame (`round(s*30)` dari words.json) dan alasan satu baris. Twist dan penutup diberi ruang.
 2. **Daftar sumber SFX**: tiap sumber = nama file | shot | sumber | lisensi. Sumber yang boleh (HARD LIMITS 16): sound
    Minecraft dari install lokal user (`python scripts/mc_sounds.py projects/<slug>/audio/mc_sfx <pola>`), Kenney CC0 di
-   `<ASSETS_DIR>`, rekaman CC0 lain yang sudah ada di disk, sampel VSCO CC0 untuk musik. Tidak ada SFX sintetis.
+   `<ASSETS_DIR>`, rekaman CC0 lain yang sudah ada di disk (termasuk pustaka skill `sfx-library`:
+   `sfxlib.py search "<kata>" --license cc0`; unduhan baru dari Freesound hanya setelah user OK), sampel VSCO CC0
+   untuk musik. Tidak ada SFX sintetis.
 3. Salin sumber yang dipakai ke `audio/mc_sfx/` / `audio/sfx_raw/` / `audio/music/`, dengan `SOURCE.md` di tiap folder.
 4. Tulis semuanya ke `audio/SOUND_PLAN.md`: peta musik, daftar sumber, lalu **`## Cues`**: tabel yang dibaca mesin
    (`scripts/mcsound/cues.py` menaruh tiap baris tanpa script per short; format lengkap = docstring file itu):
