@@ -4,11 +4,11 @@
 (the measurements, beat table, rules, picture rules). Read it first. This file holds ONLY what changes for Minecraft.
 The "How to stop X" variant has its own file: `formula-stop-x.md`.
 
-Gap check 2026-11-12: no Minecraft short found using this ladder. The closest is long-form "Upgrading House From
-Dirt to Diamond" (36.9M), which shows that the upgrade ladder already pulls Minecraft viewers.
+Gap check 2026-11-12: no Minecraft short found using this ladder; long-form "dirt to diamond" upgrade videos show
+the upgrade ladder already pulls Minecraft viewers.
 
 ## Why this one is steadier than the what-if formula
-The what-if formula lives or dies on ONE surprising answer: same channel, same format, 559 views to 16.9M.
+The what-if formula lives or dies on ONE surprising answer: the same format can land anywhere from a few hundred views to millions.
 The ladder doesn't need a surprise. Retention comes from **the build changing every 4-6 s**, and every viewer has
 lived the struggle (mobs at night, zombies at the door, empty farms). Even a weak ladder is a satisfying build timelapse.
 

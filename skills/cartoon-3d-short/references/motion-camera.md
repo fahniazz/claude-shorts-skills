@@ -81,11 +81,11 @@ Units: px = pixels at 720x1280 (x1.5 at 1080x1920), f = frames at 30 fps.
    away a beat before the voice says it? (`scripts/beat_sheet.py`, then a fresh Opus pass; SKILL.md step 9.)
 
 ## 5. Formula B camera mode (the weird choice that was right; see formula-weird-choice.md)
-These rules are measured from the 22M-view railroad short: 27 setups in 64 s. Use them only for a Formula B short. Everything
+These rules: 27 setups in 64 s. Use them only for a Formula B short. Everything
 in §1-§4 still holds unless a line below changes it.
 - **Pace:** about one shot per narration sentence or clause, with an average of ~2.3 s (about 70 f). The cut lands 0-3 f
   before the clause's first word.
-- **Transitions** (the user watched the reference and saw this pattern):
+- **Transitions** (user rule):
   - **Same place:** hard cut.
   - **New place** (a different location, or the rival's world): a **dip to black of 6-10 f out plus 6-10 f in**, using
     `XFADE` with black as the middle colour.

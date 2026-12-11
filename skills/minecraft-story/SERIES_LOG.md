@@ -4,8 +4,8 @@ Read before writing a new script. The new short must differ from the last 3 rows
 outcome, and must not reuse their hook or closing sentence FRAME (the shape after the format opener). The orchestrator appends one row
 at script lock (newest at the bottom). Seeded 2026-12-01 from the narration files.
 
-Formats: `itw` (In this town/world), `ladder` (Formula C, "how you built X"), `what-if`, `how-to` (Joaquin-style
-build/defence), `short22` (BoomBlocks 22 s "weird picture + one rule").
+Formats: `itw` (In this town/world), `ladder` (Formula C, "how you built X"), `what-if`, `how-to` (build/defence
+explainer), `short22` (22 s "weird picture + one rule").
 
 | Date | Slug | Format | Situation | Outcome | Hook frame | Closing frame |
 |---|---|---|---|---|---|---|

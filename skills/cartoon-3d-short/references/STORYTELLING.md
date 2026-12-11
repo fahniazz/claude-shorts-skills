@@ -22,7 +22,7 @@ description: Script structure, Formula B, and narrative rules for cartoon 3D sho
 ---
 
 ## Formula B: "Weird Choice That Was Right"
-(From 22M-view railroad/thermal-expansion short, 2026-11-06; full breakdown in `references/formula-weird-choice.md`)
+(Full breakdown in `references/formula-weird-choice.md`)
 ~3 words/s, 170-200 words, 60-66 s.
 
 1. **Weird act hook** (0-3 s): protagonist does something that looks destructive, with specific number
@@ -42,7 +42,7 @@ description: Script structure, Formula B, and narrative rules for cartoon 3D sho
 ---
 
 ## Formula C: "How You Invented X" (evolution ladder)
-(From two ~14M-view shorts, 2026-11-12; full breakdown in `references/formula-evolution-ladder.md`)
+(Full breakdown in `references/formula-evolution-ladder.md`)
 ~3 words/s, 160-200 words, 55-65 s (or ~100 words for 30-35 s).
 
 1. **Hook** (0-3 s): "If you [primitive act] to [goal], you have a [primitive name]." Second person, no names or dates

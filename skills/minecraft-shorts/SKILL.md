@@ -12,7 +12,7 @@ description: Write ~30-60 s Minecraft short scripts (narration EN + ID, fact che
 | **Ladder** (Formula C "How you built X") | a known build that can be shown growing in 4-6 stages | `references/formula-ladder.md` |
 | **Stop-X** (defense cascade, a ladder variant) | a real-world threat, each fix causes the next problem, the threat ends up helping | `references/formula-stop-x.md` |
 
-If unsure, offer one idea of each. Reference studies: `references/ANALYSIS.md` (what-if), `references/REF-stop-a-volcano.md` (stop-X).
+If unsure, offer one idea of each.
 
 | Mode | Who makes the picture | Camera | Output |
 |---|---|---|---|

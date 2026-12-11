@@ -1,10 +1,5 @@
 # Minecraft "What happens if...?" (rule-collision test)
 
-Reference: `melZerry`, "What happens to a loyalty trident after you LEAVE the game???" (31 s, 16.9M views,
-373K likes, on a 26K-sub channel, uploaded 2026-07-06). The same channel repeats the format for most of its hits:
-fly to the other side of the RING WORLD (4.9M), water builds PRESSURE (4.6M), A Bed Of Two Worlds (2.7M),
-sleep in a bed HALF OUTSIDE THE WORLD BORDER (1.5M). Full breakdown + the creator's own notes:
-`references/ANALYSIS.md`. Read it once before the first script.
 
 ## The formula in one line
 **A mechanic everyone knows + the one condition it silently depends on, removed → "what happens?" → test it → the
@@ -13,13 +8,15 @@ answer is half expected, half weird.**
 Loyalty trident *relies on* the thrower being there to return to. Remove the thrower (leave the game) → nobody knows.
 That missing condition is the idea. Not "a cool build", not "a fact": a **collision between a rule and an edge case**.
 
-## Why it works (what the numbers say)
-- Stayed-to-watch held **~83-84 %** for the whole push, not only on day one. The hook appeals to *everybody* who has
-  touched Minecraft, not just experts. That's why the swipe rate never dropped as reach grew.
-- Average view duration ~29 s on a ~31 s video. Nobody leaves before the answer, because the answer is the last line.
-- ~30 s was long enough for YouTube to rate it as "more content" while still being nearly fully watched.
-- Viewers guess before the reveal, so comments fill up with guesses and "now try X" (a free idea pipeline, credit
-  fans in the title like the channel does: "(Thx to @name for the idea)").
+## Why it works
+- The hook appeals to *everybody* who has touched Minecraft, not just experts, so the swipe rate holds as reach grows.
+- Nobody leaves before the answer, because the answer is the last line (average view duration close to 100 %).
+- ~30 s reads as "more content" while still being nearly fully watched.
+- **Two questions = two payoffs**, in the order expected → weird: the first answer is half-expected, the second is the twist.
+- Proof shots: the chat line quoted word for word reads as "real test, not made up".
+- Viewers guess before the reveal, so comments fill up with guesses and "now try X" (a free idea pipeline; credit
+  the viewer in the title: "(Thx to @name for the idea)").
+- The format only works with a rule collision: plain "X vs Y" or mod showcases without one don't.
 
 ## Idea gate (an idea must pass ALL six, or drop it)
 1. **Known mechanic.** A 10-year-old player knows what it normally does (trident, ender pearl, bed, totem, elytra,
@@ -70,21 +67,21 @@ Indonesian runs ~10-15 % more syllables: keep it ≤ 115 words and check the 30 
 - Title = the hook as a question, one KEYWORD in caps, triple "???": "What happens to a loyalty trident after you
   LEAVE the game???" / "What if you sleep in a bed HALF OUTSIDE the world border?"
 - Description: one plain sentence + edition and version ("Java 1.21.x"). Tags: minecraft, minecraft tips, minecraft
-  glitches (the reference used only these three).
+  glitches.
 - Final mp4 is named by the title, Windows-safe (user rule, `final-named-by-title`).
 
 ## Test protocol (record everything, decide later)
 1. Fresh flat/void world, Peaceful off, keep inventory off unless that's the test. Note the edition + version.
-2. Two players: main + second account (LAN client). Same skin twice reads like "clones" and the creator says that
-   two-identical-players framing helped.
+2. Two players: main + second account (LAN client). Same skin twice reads like "clones"; the two-identical-players
+   framing helps.
 3. Slow it down so the moment is readable: `/tick rate 1` (Java) or `/tick freeze` + `/tick step`. Record the
    real-speed version too.
 4. Run the test **3 times** (results can be random). Screenshot the chat each time; that chat line is the proof shot.
 5. If the answer is boring, try the second disruption from the bank before giving up on the mechanic.
 
-## Shots + edit (from the creator's breakdown)
+## Shots + edit
 - Record with **Replay Mod** (Java): fly a camera path over the recorded test afterwards. Cinematic paths are what set
-  the channel apart from plain gameplay.
+  the video apart from plain gameplay.
 - **Intro: cuts under 1 s each** for the first ~3 s (but not chaos). Open on an *approach* shot moving toward the
   subject ("getting into the video").
 - Unusual angles: top-down camera sliding over the bed/player; side-on two-shot of the two players.
@@ -94,8 +91,7 @@ Indonesian runs ~10-15 % more syllables: keep it ≤ 115 words and check the 30 
 - Every line gets its picture at that moment (user rule `word-synced-visuals`). The death message is shown when
   it's said.
 - Sound: a "rev"/whoosh hit on the hook + small hits on reveals; one mysterious "what's going to happen?" bed
-  track all the way through (the creator names a track they call "I Think I Was There". Check its license before
-  use). User rules apply: recorded SFX only, list them first; music +2 dB.
+  track all the way through (own or licensed music only). User rules apply: recorded SFX only, list them first; music +2 dB.
 
 ## Handoff to the user's pipeline
 - Voice: the user's own voice by default. ElevenLabs (`eleven_voice.py` in cartoon-3d-short `templates/scripts/`) only
