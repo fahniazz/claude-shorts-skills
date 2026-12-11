@@ -1,9 +1,7 @@
 # Formula C: "How You Invented X" (the evolution ladder)
 
-Measured 2026-11-12 from two shorts that each passed ~14M views in 13 days:
-- *How a Hole on a Beach Becomes a Bunker* (62 s, 7 rungs, ~200 words, ~3.2 words/s, 15.3M views)
-- *How you invented the door* (34 s, 5 rungs, ~95 words, ~2.8 words/s, 13.9M views, 4.7% engagement)
-Study only. Never copy their lines, objects, or shots. Topic, script and look are always OUR OWN.
+Two sizes: ~62 s (7 rungs, ~200 words, ~3.2 words/s) or ~34 s (5 rungs, ~95 words, ~2.8 words/s).
+Topic, script and look are always OUR OWN.
 This file is the ONE owner of Formula C. The Minecraft variant (`~/.claude/skills/minecraft-shorts/references/formula-ladder.md`)
 holds only the Minecraft changes; a rule change goes here first.
 
@@ -47,8 +45,8 @@ Title = start state → end state: "How a [primitive] Becomes a [object]" / "How
 - **Ending: a big pull-back** to the finished object with every layer working at once (all the past rungs visible).
 - The diorama style (high camera, toy model) fits this formula naturally: the toy model "grows".
 
-## Variant: "How to stop X" defense cascade (measured 2026-11-30, 11.7M views in 17 days)
-Full breakdown: `~/.claude/skills/minecraft-shorts/references/REF-stop-a-volcano.md`. Same rules as above, except:
+## Variant: "How to stop X" defense cascade
+Minecraft template: `~/.claude/skills/minecraft-shorts/references/formula-stop-x.md`. Same rules as above, except:
 - Goal = protect something from a real-world threat; no stage names, no cosy tag, no "Congratulations".
 - Hook predicts the viewer's own instinct: "When trying to [save X from Y], the first thing you'll do is [obvious fix]", and it fails 2 s later.
 - **Fixes create the next problem** (lava → forest fire → ash → bigger eruption), so the threat changes shape instead of only getting cleverer.

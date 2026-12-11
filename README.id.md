@@ -8,7 +8,7 @@ Empat *skill* [Claude Code](https://claude.com/claude-code) untuk bikin video pe
 |---|---|
 | [`cartoon-3d-short`](skills/cartoon-3d-short) | Video cerita kartun 55–70 detik: karakter 2D di dunia 3D. Dari naskah, voice-over, kamera, akting, suara, sampai render final. |
 | [`captions`](skills/captions) | Caption yang pas dengan suara narasi, sebagai klip green screen terpisah untuk After Effects / CapCut. |
-| [`minecraft-shorts`](skills/minecraft-shorts) | Naskah short Minecraft (Inggris & Indonesia) dengan formula "Apa jadinya kalau...?" dan "cara kamu menemukan X". |
+| [`minecraft-shorts`](skills/minecraft-shorts) | Naskah short Minecraft (Inggris & Indonesia) dengan tiga formula ("Apa jadinya kalau...?", "cara kamu menemukan X" dan "cara menghentikan X"), agent pencari ide dan kritikus naskah, cek fakta lewat Google Gemini, dan evaluasi performa 7 hari. Mode in-game (Claude merekam footage dengan bot + Flashback) butuh toolkit terpisah yang tidak ada di repo ini. |
 | [`minecraft-story`](skills/minecraft-story) | Video cerita Minecraft 2:15 "In this world / In this town", dibangun lewat kode dan beberapa agent sekaligus. |
 
 Repo ini juga berisi [**engine Minecraft**](engines/minecraft) yang dipakai video-video Minecraft itu (renderer three.js di Remotion). Engine-nya **tanpa tekstur Minecraft**: kamu ekstrak sendiri dari Minecraft Java milikmu (`python -I tools/mc_extract.py --jar <file .jar>`), dan teksturnya tetap di PC-mu. Cara pakainya ada di [README engine](engines/minecraft/README.md).
@@ -107,6 +107,13 @@ Kalau memakai `minecraft-story`, pasang juga agent-nya:
 node "$HOME\.claude\skills\minecraft-story\scripts\install.mjs"
 ```
 
+Kalau memakai `minecraft-shorts`, salin agent-nya:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\agents" | Out-Null
+Copy-Item claude-shorts-skills\skills\minecraft-shorts\agents\*.md "$HOME\.claude\agents\"
+```
+
 ### 5. Siapkan project Remotion
 
 Video kartun dan caption di-*render* di project Remotion:
@@ -160,6 +167,12 @@ Kalau memakai `minecraft-story`:
 
 ```bash
 node ~/.claude/skills/minecraft-story/scripts/install.mjs
+```
+
+Kalau memakai `minecraft-shorts`:
+
+```bash
+mkdir -p ~/.claude/agents && cp claude-shorts-skills/skills/minecraft-shorts/agents/*.md ~/.claude/agents/
 ```
 
 **4. Siapkan project Remotion, lalu pakai**

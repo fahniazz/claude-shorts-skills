@@ -1,34 +1,15 @@
 # Formula "Pilihan Aneh yang Ternyata Benar"
 
-Sumber analisis: a viral rail-history short (1:06, ±22 juta view dalam 5 hari, analisis 2026-11-06).
-Tujuan: membedah struktur script, retensi, dan kamera, lalu menjadikannya template untuk short sains/sejarah bergaya kartun 2D di dunia 3D.
+Struktur script, retensi, dan kamera, dijadikan template untuk short sains/sejarah bergaya kartun 2D di dunia 3D.
 
 ---
 
-## 1. Bedah script (kalimat demi kalimat)
-
-| Detik | Kalimat (ringkas) | Fungsi |
-|---|---|---|
-| 0–3 | "He sawed gaps into a railroad every 39 ft." | **Hook aksi aneh.** Kalimat langsung masuk ke tengah aksi. Orang langsung bertanya "kenapa merusak rel sendiri?". Angka spesifik (39 ft) membuatnya terasa nyata. |
-| 3–8 | "You see, two companies are racing… canyon so deep you can't see the bottom." | **Konteks + bahaya.** "You see" jadi jembatan santai ke latar. Jurang di sini adalah *Chekhov's gun*, karena muncul lagi di klimaks. |
-| 8–11 | "whoever finishes first gets the whole country's business." | **Taruhan biner**: menang semua atau kalah semua. |
-| 11–16 | "He's the youngest engineer… boss sees a finger-wide gap…" | **Underdog.** Tokohnya paling muda dan paling lemah. Ukuran celah dibandingkan dengan benda tubuh (jari). |
-| 16–19 | "his face goes purple. 'You're wrecking my railroad.'" | **Otoritas meremehkan.** Ada satu kalimat dialog pendek yang mudah dikutip. |
-| 19–21 | "But he won't close a single one." | **Keras kepala, TANPA penjelasan.** Alasannya sengaja disembunyikan dan ini membuka loop rasa penasaran. |
-| 21–26 | "The other company lays their rails end to end, perfectly smooth, and finishes first." | **Saingan dengan cara "sempurna" menang duluan** (kekalahan palsu). |
-| 26–31 | "Their trains glide… without a sound while his go clickety-clack…" | **Kontras berdampingan**, dirasakan lewat indra (sunyi vs berisik). |
-| 31–36 | "The newspapers start calling it the Clickety Clack Line… everyone switches." | **Penghinaan publik.** Julukan ejekan yang catchy dan berbunyi. Titik terendah tokoh. |
-| 36–38 | "Then summer comes and something weird happens." | **Titik balik + frasa misteri.** "Something weird" membuat penonton bertahan. |
-| 38–44 | "In May, you can fit a coin… By July, barely a sheet of paper." | **Bukti terukur memakai benda sehari-hari**, dua tahap (koin lalu kertas). |
-| 44–47 | "his boss is thrilled. 'See, even your gaps know you were wrong.'" | **Dramatic irony.** Bos senang karena alasan yang salah. Penonton mulai menebak dan merasa lebih pintar daripada si bos. |
-| 47–54 | "Meanwhile, on the perfect railroad, the rails have started groaning… like they want to get out." | **Cut paralel ke saingan.** Rel dipersonifikasi dan diberi suara (mengerang). |
-| 54–59 | "On the hottest day anyone can remember, his gaps finally close. Rail touching rail." | **Superlatif + pembuktian.** Hasil di pihak tokoh ditunjukkan sekilas saja. |
-| 59–65 | "the perfect railroad kicks sideways like a snake, right as a train rolls onto it" | **Bencana dengan simile yang hidup.** Video **berhenti di tengah kalimat/benturan**. |
+## 1. Gaya bahasa
 
 **Ciri gaya bahasa:**
 - Semua kalimat **present tense**, pendek, dan bernada mendongeng.
 - Kecepatan sekitar **190 kata per 64 detik ≈ 3 kata/detik** (cepat).
-- **Istilah sainsnya (thermal expansion) TIDAK PERNAH disebut.** Jawabannya ditunjukkan, bukan dijelaskan. Penonton menyimpulkan sendiri, merasa pintar, lalu menulis komentar "oh itu pemuaian!".
+- **Istilah sainsnya (thermal expansion) TIDAK PERNAH disebut.** Jawabannya ditunjukkan, bukan dijelaskan. Penonton menyimpulkan sendiri, merasa pintar, lalu menyebut istilahnya di komentar.
 - Tidak ada intro, outro, moral, atau CTA.
 - 1 kalimat kira-kira sama dengan 1 shot.
 
@@ -36,13 +17,13 @@ Tujuan: membedah struktur script, retensi, dan kamera, lalu menjadikannya templa
 
 ## 2. Kenapa orang nonton sampai habis
 
-1. **Open loop di detik pertama.** Pertanyaan "kenapa dia merusak relnya?" baru dijawab di detik ke-54.
+1. **Open loop di detik pertama.** Pertanyaan "kenapa dia melakukan itu?" baru dijawab di detik ke-54.
 2. **Alasan disembunyikan.** Tokoh tidak menjelaskan diri, jadi penonton harus menonton untuk tahu.
 3. **Underdog + kekalahan palsu.** Tokoh dihina dan kalah dulu, sehingga balas dendamnya terasa memuaskan.
 4. **Dramatic irony** di sekitar detik 44. Penonton mulai menebak, dan rasa ingin membuktikan tebakan membuat mereka bertahan.
 5. **Taruhan nyawa yang ditanam sejak awal.** Jurang di detik 3 baru "dipakai" di detik 60.
 6. **Visual berganti setiap ±2,3 detik** (27 setup), sehingga mata tidak sempat bosan.
-7. **Setiap kalimat langsung divisualkan** (koin, kertas, teh tumpah, koran), jadi narasinya mudah diikuti tanpa berpikir.
+7. **Setiap kalimat langsung divisualkan** (benda sehari-hari, koran, kalender), jadi narasinya mudah diikuti tanpa berpikir.
 8. **Berakhir tepat di puncak (ledakan).** Tidak ada penutup, jadi video langsung loop. Ini menaikkan watch time di atas 100%.
 9. **Penonton jadi lebih pintar tanpa merasa digurui**, sehingga mereka share dan berkomentar.
 
@@ -82,7 +63,7 @@ Tujuan: membedah struktur script, retensi, dan kamera, lalu menjadikannya templa
 **Statistik:** rata-rata shot ±2,3 detik, sekitar 26 cut dalam 64 detik. Narasi dan cut sinkron per kalimat/klausa.
 
 **Shot yang paling sering dipakai:**
-1. **Track-level low angle.** Kamera menempel di rel/tanah dan bergerak sepanjang objek. Dipakai untuk semua momen "ukur/bukti".
+1. **Track-level low angle.** Kamera menempel di tanah/objek dan bergerak sepanjang objek. Dipakai untuk semua momen "ukur/bukti".
 2. **Dolly maju/mundur linear sepanjang garis panjang** (rel, jembatan) untuk memberi kedalaman perspektif.
 3. **Crane/plunge ke bawah** di jurang untuk menjual skala dan bahaya (dipakai sekali di awal).
 4. **Fly-over cepat** di atas lanskap untuk pindah ke "dunia" lain/saingan.
@@ -90,7 +71,7 @@ Tujuan: membedah struktur script, retensi, dan kamera, lalu menjadikannya templa
 6. **Two-shot statis** untuk konfrontasi. Ini satu-satunya momen kamera diam.
 7. **Insert makro dengan DOF sangat tipis** (koin, kertas, jangka sorong) untuk bukti sains.
 8. **Crash/snap zoom** (FOV berubah cepat dalam ±6 frame) untuk punchline atau kaget.
-9. **Screen shake** untuk rasa tidak nyaman (kereta berguncang) dan bencana (ledakan).
+9. **Screen shake** untuk rasa tidak nyaman dan bencana (ledakan).
 10. **Tilt-up dari bawah jembatan** untuk bencana yang dilihat dari bawah.
 
 **Pola ritme:**
@@ -105,7 +86,7 @@ Tujuan: membedah struktur script, retensi, dan kamera, lalu menjadikannya templa
 - **Benturan/punchline:** smash cut + shake + SFX.
 - **Akhir video:** potong langsung di frame ledakan, tanpa fade out.
 
-**Warna & cahaya:** siang kuning-oranye → rel panas magenta/ungu dengan heat shimmer → api oranye kontras tinggi. Warna ikut menaikkan suhu cerita.
+**Warna & cahaya:** siang kuning-oranye → objek panas magenta/ungu dengan heat shimmer → api oranye kontras tinggi. Warna ikut menaikkan suhu cerita.
 
 **Animasi karakter:** puppet cutout 2D dengan outline vektor dan squash-stretch (kepala bos menggembung dan jadi ungu). Mouth swap disinkronkan ke suku kata utama.
 
@@ -113,7 +94,7 @@ Tujuan: membedah struktur script, retensi, dan kamera, lalu menjadikannya templa
 
 **Audio:**
 - Musik dasar ber-tempo cepat.
-- SFX disinkronkan ke visual: clickety-clack mengikuti guncangan, erangan logam mengikuti rel melengkung, ledakan tepat di frame terakhir.
+- SFX disinkronkan ke visual: bunyi ritmis mengikuti guncangan, erangan logam mengikuti benda yang melengkung, ledakan tepat di frame terakhir.
 
 ---
 
